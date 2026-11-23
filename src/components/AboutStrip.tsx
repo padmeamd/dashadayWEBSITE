@@ -90,7 +90,10 @@ const AboutStrip = () => {
               extends beyond music into an original cinematic mystery series, bringing
               her songs, characters and stories into one interconnected universe.
               Through DAYD Media she handles the creative direction, film and digital
-              projects behind it.
+              projects behind it. The series is made with AI filmmaking tools
+              alongside ordinary editing craft: the tools render the frames, while
+              the continuity, the performances on the page and the shape of the
+              mystery are hers.
             </p>
             <p className="pt-1">
               <a

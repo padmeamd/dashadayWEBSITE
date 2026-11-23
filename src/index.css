@@ -387,3 +387,152 @@
     }
   }
 }
+
+/* ── The homepage stage ──────────────────────────────────────────────────
+   Its own small palette: indigo paper, dusty rose, antique gold. Separate
+   from the series page, which is burgundy — this is the artist's room, not
+   Alderwick's. */
+
+.dd-hero {
+  --dd-indigo: #221a3c;
+  --dd-rose: #c9a0a8;
+  --dd-gold: #c9a227;
+  --dd-ivory: #f2e9dc;
+  background: #140f24;
+}
+
+/* Dark enough to read against, light enough that the painting is still
+   there. Heavier at the foot, where the type sits. */
+.dd-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(16, 11, 28, 0.42) 0%, rgba(16, 11, 28, 0.58) 42%,
+                    rgba(16, 11, 28, 0.82) 100%);
+}
+
+.dd-hero-kicker {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.82rem, 2.4vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dd-ivory);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+
+.dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  width: 100%;
+  padding: 0 1.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--dd-ivory);
+  border: 1px solid rgba(242, 233, 220, 0.4);
+  background: rgba(20, 15, 36, 0.55);
+  backdrop-filter: blur(3px);
+  transition: border-color 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .dd-btn { width: auto; }
+}
+
+.dd-btn:hover,
+.dd-btn:focus-visible {
+  border-color: var(--dd-ivory);
+  background: rgba(34, 26, 60, 0.8);
+}
+
+.dd-btn--gold {
+  border-color: rgba(201, 162, 39, 0.75);
+  background: linear-gradient(rgba(201, 162, 39, 0.2), rgba(34, 26, 60, 0.6));
+  color: #f6edd8;
+}
+
+.dd-btn--gold:hover,
+.dd-btn--gold:focus-visible {
+  border-color: var(--dd-gold);
+  background: linear-gradient(rgba(201, 162, 39, 0.34), rgba(34, 26, 60, 0.75));
+}
+
+.dd-hero :focus-visible,
+.dd-social:focus-visible {
+  outline: 2px solid var(--dd-gold);
+  outline-offset: 3px;
+}
+
+/* ── The series teaser ───────────────────────────────────────────────── */
+
+/* An aside, not a second headline: the homepage belongs to the artist. */
+.dd-hero-teaser {
+  display: inline-block;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(201, 162, 39, 0.45);
+  text-align: left;
+  transition: border-color 0.4s ease;
+}
+
+.dd-hero-teaser:hover,
+.dd-hero-teaser:focus-visible { border-color: var(--dd-gold); }
+
+.dd-hero-teaser-eyebrow {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.9);
+}
+
+.dd-hero-teaser-title {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.1rem, 3.4vw, 1.4rem);
+  font-style: italic;
+  color: var(--dd-ivory);
+}
+
+.dd-hero-teaser-line {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: rgba(242, 233, 220, 0.72);
+}
+
+/* ── Social row ──────────────────────────────────────────────────────── */
+
+.dd-social {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(242, 233, 220, 0.68);
+  transition: color 0.35s ease;
+}
+
+.dd-social:hover,
+.dd-social:focus-visible { color: var(--dd-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-hero *,
+  .dd-hero *::before,
+  .dd-hero *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
