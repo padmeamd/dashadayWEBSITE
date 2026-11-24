@@ -536,3 +536,93 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Props that are doors ────────────────────────────────────────────────
+   Each one is a link, not an ornament: the whole object is the target, and
+   the label appears on hover and on keyboard focus. The lift is small — a
+   paper prop on a small stage, not a button on a dashboard. */
+
+/* No `display` here: the visibility is owned by the `hidden lg:block`
+   utilities on the element, and a display declaration in this file lands
+   after them and wins, which left the props showing on phones. */
+.dd-prop {
+  line-height: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dd-prop-art {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  opacity: 0.88;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+.dd-prop:hover,
+.dd-prop:focus-visible { transform: translateY(-5px); }
+
+.dd-prop:hover .dd-prop-art,
+.dd-prop:focus-visible .dd-prop-art {
+  opacity: 1;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55))
+          drop-shadow(0 0 16px rgba(201, 162, 39, 0.5));
+}
+
+.dd-prop:focus-visible {
+  outline: 2px solid var(--dd-gold, #c9a227);
+  outline-offset: 6px;
+}
+
+/* The label is under the prop, centred on it, and only there when asked
+   for — it must never sit over Dasha or the copy. */
+.dd-prop-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.4rem);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #f2e9dc;
+  background: rgba(16, 11, 28, 0.86);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  padding: 0.3rem 0.55rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.dd-prop:hover .dd-prop-label,
+.dd-prop:focus-visible .dd-prop-label { opacity: 1; }
+
+/* ── The same props on a phone ───────────────────────────────────────── */
+
+/* Off the set and into a row under the buttons: on a narrow stage they
+   would sit on Dasha or on the type. */
+.dd-prop-tile {
+  display: flex;
+  min-height: 4.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  background: rgba(20, 15, 36, 0.6);
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.dd-prop-tile:active,
+.dd-prop-tile:focus-visible {
+  border-color: rgba(201, 162, 39, 0.75);
+  background: rgba(34, 26, 60, 0.8);
+}
+
+.dd-prop-tile-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 233, 220, 0.8);
+}

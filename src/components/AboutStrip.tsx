@@ -27,7 +27,11 @@ const AboutStrip = () => {
   });
 
   return (
-    <section ref={ref} className="relative z-10 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 sm:pb-6">
+    <section
+      id="about"
+      ref={ref}
+      className="relative z-10 scroll-mt-24 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 sm:pb-6 md:scroll-mt-28"
+    >
       <motion.div
         {...rise(0)}
         className="relative mx-auto max-w-5xl overflow-hidden rounded-sm border border-ivory/10"
