@@ -537,33 +537,73 @@
   }
 }
 
+/* ── The stage: one coordinate system ───────────────────────────────────
+   Dasha and every prop live inside this wrapper, placed in percentages of
+   it. Resize the window and the whole arrangement scales together — no
+   prop is ever measured against the viewport, so none of them can wander
+   into a corner of the page. */
+
+.dd-stage {
+  position: relative;
+  width: min(30rem, 92vw);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.12;
+}
+
+/* On a wide screen the stage is sized from the window height, not the
+   column width: driving it from width alone pushed her shoes below the
+   fold on a short laptop screen. The aspect ratio then gives the width. */
+@media (min-width: 1024px) {
+  .dd-stage {
+    width: auto;
+    height: min(78svh, 44rem);
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* Centred on the stage and standing on its floor. The asset carries ~12px
+   of empty pixels below the soles (0.8% of its height), so the offset is
+   set just under that to keep her feet on the boards, not above them. */
+.dd-stage-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: auto;
+  height: 91%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+}
+
 /* ── Props that are doors ────────────────────────────────────────────────
    Each one is a link, not an ornament: the whole object is the target, and
-   the label appears on hover and on keyboard focus. The lift is small — a
-   paper prop on a small stage, not a button on a dashboard. */
+   the label appears on hover and on keyboard focus. Positioning lives
+   here; the movement lives on the inner element, so a keyframe can never
+   knock a prop out of its place. */
 
-/* No `display` here: the visibility is owned by the `hidden lg:block`
-   utilities on the element, and a display declaration in this file lands
-   after them and wins, which left the props showing on phones. */
 .dd-prop {
+  position: absolute;
+  translate: -50% -50%;
   line-height: 0;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 2;
 }
 
 .dd-prop-art {
+  display: block;
+  opacity: 0.92;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
-  opacity: 0.88;
-  transition: filter 0.45s ease, opacity 0.45s ease;
+  transition: filter 0.45s ease, opacity 0.45s ease, scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.dd-prop:hover,
-.dd-prop:focus-visible { transform: translateY(-5px); }
-
+/* Hover, focus and touch all light the prop the same way: a phone has no
+   hover, so :active carries it there. */
 .dd-prop:hover .dd-prop-art,
-.dd-prop:focus-visible .dd-prop-art {
+.dd-prop:focus-visible .dd-prop-art,
+.dd-prop:active .dd-prop-art {
   opacity: 1;
+  scale: 1.07;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55))
-          drop-shadow(0 0 16px rgba(201, 162, 39, 0.5));
+          drop-shadow(0 0 18px rgba(201, 162, 39, 0.55));
 }
 
 .dd-prop:focus-visible {
@@ -571,58 +611,107 @@
   outline-offset: 6px;
 }
 
-/* The label is under the prop, centred on it, and only there when asked
-   for — it must never sit over Dasha or the copy. */
+/* The label sits under its prop and only appears when asked for, so it can
+   never cover Dasha or the copy. */
 .dd-prop-label {
   position: absolute;
   left: 50%;
-  top: calc(100% + 0.4rem);
+  top: calc(100% + 0.45rem);
   transform: translateX(-50%);
   white-space: nowrap;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.7rem;
+  font-size: clamp(0.58rem, 1.5vw, 0.7rem);
   letter-spacing: 0.16em;
   line-height: 1.2;
   text-transform: uppercase;
   color: #f2e9dc;
-  background: rgba(16, 11, 28, 0.86);
+  background: rgba(16, 11, 28, 0.88);
   border: 1px solid rgba(201, 162, 39, 0.35);
-  padding: 0.3rem 0.55rem;
+  padding: 0.28rem 0.5rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
 .dd-prop:hover .dd-prop-label,
-.dd-prop:focus-visible .dd-prop-label { opacity: 1; }
+.dd-prop:focus-visible .dd-prop-label,
+.dd-prop:active .dd-prop-label { opacity: 1; }
 
-/* ── The same props on a phone ───────────────────────────────────────── */
+/* ── Paper coming to life ────────────────────────────────────────────────
+   Small, slow and physical: cut-outs stirring on a string, not UI. Each
+   animation sits on the inner element so it cannot disturb the placement
+   transform on the outer one. */
 
-/* Off the set and into a row under the buttons: on a narrow stage they
-   would sit on Dasha or on the type. */
-.dd-prop-tile {
-  display: flex;
-  min-height: 4.25rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  padding: 0.5rem 0.25rem;
-  border: 1px solid rgba(201, 162, 39, 0.28);
-  background: rgba(20, 15, 36, 0.6);
-  transition: border-color 0.35s ease, background 0.35s ease;
+/* The vinyl turns, and turns faster under the hand. */
+.dd-anim-spin { animation: dd-spin 34s linear infinite; }
+.dd-prop:hover .dd-anim-spin,
+.dd-prop:active .dd-anim-spin { animation-duration: 4.5s; }
+
+@keyframes dd-spin {
+  to { transform: rotate(360deg); }
 }
 
-.dd-prop-tile:active,
-.dd-prop-tile:focus-visible {
-  border-color: rgba(201, 162, 39, 0.75);
-  background: rgba(34, 26, 60, 0.8);
+/* The sun and crescent hang and drift. */
+.dd-anim-float { animation: dd-float 11s ease-in-out infinite; }
+
+@keyframes dd-float {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-7%) rotate(1.5deg); }
 }
 
-.dd-prop-tile-label {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(242, 233, 220, 0.8);
+/* The eye closes now and then. */
+.dd-anim-blink { animation: dd-blink 7s ease-in-out infinite; }
+
+@keyframes dd-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+/* The camera leans, and takes its picture when touched. */
+.dd-anim-tilt { animation: dd-tilt 13s ease-in-out infinite; }
+.dd-prop:hover .dd-anim-tilt,
+.dd-prop:active .dd-anim-tilt { animation: dd-flash 0.7s ease-out; }
+
+@keyframes dd-tilt {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+@keyframes dd-flash {
+  0%   { filter: drop-shadow(0 6px 14px rgba(0,0,0,0.5)); }
+  18%  { filter: drop-shadow(0 0 26px rgba(255, 246, 214, 0.95)) brightness(1.5); }
+  100% { filter: drop-shadow(0 10px 20px rgba(0,0,0,0.55)); }
+}
+
+/* ── Smaller stages ──────────────────────────────────────────────────── */
+
+/* On a narrow screen she takes more of the stage and the props tuck in
+   closer, so the group still reads as one picture rather than a figure
+   with satellites. */
+@media (max-width: 1023px) {
+  .dd-stage { aspect-ratio: 1 / 1.05; }
+  .dd-stage-figure { height: 86%; }
+}
+
+@media (max-width: 639px) {
+  .dd-stage {
+    width: min(26rem, 96vw);
+    aspect-ratio: 1 / 1.15;
+  }
+  .dd-stage-figure { height: 90%; bottom: 5%; }
+  /* The label would be wider than the stage itself at this size. */
+  .dd-prop-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-anim-spin,
+  .dd-anim-float,
+  .dd-anim-blink,
+  .dd-anim-tilt,
+  .dd-prop:hover .dd-anim-spin,
+  .dd-prop:hover .dd-anim-tilt,
+  .dd-prop:active .dd-anim-spin,
+  .dd-prop:active .dd-anim-tilt {
+    animation: none !important;
+  }
 }

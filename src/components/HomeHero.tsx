@@ -12,42 +12,50 @@ import { SERIES_ROUTE } from "@/data/series";
  * headline: the homepage belongs to the artist and Alderwick is one of her
  * rooms.
  *
- * Four of the set pieces are doors rather than ornament. Each is a real link
- * to somewhere that already exists — the eye to the series, the vinyl to the
- * music, the camera to the videos, the sun and crescent to the biography —
- * and each is a button-sized target with a label that appears on hover and
- * on keyboard focus. They sit at the edges of the set, clear of the
- * navigation, the wordmark, the copy, the buttons and Dasha herself.
+ * The right-hand half is one diorama, not a scatter of stickers. Everything
+ * — Dasha, the eye, the sun and crescent, the vinyl, the camera — lives
+ * inside `.dd-stage`, a single wrapper with a fixed aspect ratio. Each prop
+ * is placed in percentages of that wrapper, so when the window moves they
+ * all move together and keep their arrangement around her. Nothing is
+ * positioned against the viewport.
  *
- * On a phone they leave the scenery and become a row under the buttons,
- * where there is room to read and to hit them.
+ * Four of the props are doors rather than ornament, each one a real link to
+ * somewhere that already exists. Positioning and animation are kept on
+ * separate elements: the outer one holds the place, the inner one moves, so
+ * a keyframe can never knock a prop out of its spot.
  */
 
 /** Props that are doors. Routes and anchors that already exist.
-    `kind` says whether a prop leads to another page or to a section of
-    this one — a section needs scrolling, a route needs the router. */
+ *  `x`/`y` are percentages of the stage wrapper — her coordinate system,
+ *  not the viewport's. `motion` names the small life each one has. */
 const PROPS = [
   {
     id: "series",
     to: SERIES_ROUTE,
     kind: "route" as const,
     img: "/image/home/eye.webp",
-    w: 700,
+    w: 580,
     h: 476,
     label: "Enter the series",
-    /* Centre of the upper arch, above the stage and below the header. */
-    place: "left-1/2 top-[13%] w-16 -translate-x-1/2 sm:w-20 lg:w-24",
+    motion: "dd-anim-blink",
+    /* Upper left of her head. */
+    x: 17,
+    y: 19,
+    size: "w-[17%]",
   },
   {
     id: "about",
     to: "#about",
     kind: "section" as const,
     img: "/image/home/sun-moon.webp",
-    w: 700,
+    w: 587,
     h: 477,
     label: "About Dasha",
-    /* To the right of Dasha, hung in the set. */
-    place: "right-[3%] top-[22%] w-14 sm:w-16 lg:w-20",
+    motion: "dd-anim-float",
+    /* Upper right of her shoulder. */
+    x: 83,
+    y: 24,
+    size: "w-[17%]",
   },
   {
     id: "music",
@@ -57,8 +65,11 @@ const PROPS = [
     w: 700,
     h: 712,
     label: "Listen to my music",
-    /* Lower-left foreground, below the buttons and outside the text. */
-    place: "left-[6%] bottom-[4%] w-14 sm:w-16 lg:w-20",
+    motion: "dd-anim-spin",
+    /* Resting on the stage floor by her left foot. */
+    x: 19,
+    y: 86,
+    size: "w-[15%]",
   },
   {
     id: "videos",
@@ -68,13 +79,22 @@ const PROPS = [
     w: 700,
     h: 706,
     label: "Watch my films",
-    /* Lower-right foreground, to the side of Dasha and clear of her. */
-    place: "right-[5%] bottom-[6%] w-14 sm:w-16 lg:w-20",
+    motion: "dd-anim-tilt",
+    /* Resting on the stage floor by her right foot. */
+    x: 81,
+    y: 87,
+    size: "w-[16%]",
   },
 ] as const;
 
 const HomeHero = () => {
   const reduced = useReducedMotion();
+
+  const rise = (delay: number) => ({
+    initial: reduced ? false : { opacity: 0, y: 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.9, delay: reduced ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   /* The same behaviour the header uses for its section links: the anchor
      stays a real anchor, and the click scrolls rather than jumping. */
@@ -85,11 +105,29 @@ const HomeHero = () => {
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
 
-  const rise = (delay: number) => ({
-    initial: reduced ? false : { opacity: 0, y: 14 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.9, delay: reduced ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
-  });
+  /** One prop: outer element places it, inner element animates. */
+  const Prop = ({ p }: { p: (typeof PROPS)[number] }) => {
+    const inner = (
+      <>
+        <span className={`dd-prop-art ${p.motion}`}>
+          <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="w-full" />
+        </span>
+        <span className="dd-prop-label">{p.label}</span>
+      </>
+    );
+    const cls = `dd-prop ${p.size}`;
+    const style = { left: `${p.x}%`, top: `${p.y}%` };
+
+    return p.kind === "section" ? (
+      <a href={p.to} onClick={toSection(p.to)} aria-label={p.label} className={cls} style={style}>
+        {inner}
+      </a>
+    ) : (
+      <Link to={p.to} aria-label={p.label} className={cls} style={style}>
+        {inner}
+      </Link>
+    );
+  };
 
   return (
     <section className="dd-hero relative isolate overflow-hidden">
@@ -114,36 +152,14 @@ const HomeHero = () => {
         className="pointer-events-none absolute inset-x-0 top-0 w-full opacity-55"
       />
 
-      {/* ── The props, on the set, for pointers ───────────────────────── */}
-      {PROPS.map((p) =>
-        p.kind === "section" ? (
-          <a
-            key={p.id}
-            href={p.to}
-            onClick={toSection(p.to)}
-            aria-label={p.label}
-            className={`dd-prop absolute z-20 hidden lg:block ${p.place}`}
-          >
-            <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="dd-prop-art w-full" />
-            <span className="dd-prop-label">{p.label}</span>
-          </a>
-        ) : (
-        <Link
-          key={p.id}
-          to={p.to}
-          aria-label={p.label}
-          className={`dd-prop absolute z-20 hidden lg:block ${p.place}`}
-        >
-          <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="dd-prop-art w-full" />
-          <span className="dd-prop-label">{p.label}</span>
-        </Link>
-        )
-      )}
-
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pb-28 sm:pt-12">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-          {/* ── Left: who she is, and the ways in ───────────────────── */}
-          <div className="text-center lg:text-left">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
+          {/* ── Left: who she is, and the ways in ─────────────────────
+              `contents` lets the two halves take their own places in the
+              grid on a phone — name first, then the stage, then the ways
+              in — while on a wide screen they rejoin as one column. */}
+          <div className="contents text-center lg:order-1 lg:block lg:text-left">
+            <div className="order-1 lg:contents">
             <h1 className="sr-only">Dasha Day — artist, musician and filmmaker</h1>
             <motion.img
               {...rise(0)}
@@ -152,16 +168,18 @@ const HomeHero = () => {
               height={562}
               alt=""
               aria-hidden
-              className="mx-auto w-[min(17rem,66vw)] lg:mx-0 lg:w-[22rem]"
+              className="mx-auto w-[min(16rem,62vw)] lg:mx-0 lg:w-[21rem]"
             />
 
             <motion.p {...rise(0.15)} className="dd-hero-kicker mt-4">
               Artist · Musician · Filmmaker
             </motion.p>
+            </div>
 
+            <div className="order-3 lg:contents">
             <motion.div
               {...rise(0.3)}
-              className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:gap-4 lg:justify-start"
+              className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:gap-4 sm:justify-center lg:justify-start"
             >
               <a href="#music" onClick={toSection("#music")} className="dd-btn dd-btn--gold">
                 Explore my music
@@ -180,42 +198,29 @@ const HomeHero = () => {
                 </span>
               </Link>
             </motion.p>
-
-            {/* On a phone the props come off the set and line up here, where
-                they have room to be read and hit. */}
-            <motion.ul {...rise(0.55)} className="mt-8 grid grid-cols-4 gap-2 lg:hidden">
-              {PROPS.map((p) => (
-                <li key={p.id}>
-                  {p.kind === "section" ? (
-                    <a href={p.to} onClick={toSection(p.to)} aria-label={p.label} className="dd-prop-tile">
-                      <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="h-9 w-auto" />
-                      <span className="dd-prop-tile-label">{p.label.split(" ").slice(-1)[0]}</span>
-                    </a>
-                  ) : (
-                    <Link to={p.to} aria-label={p.label} className="dd-prop-tile">
-                      <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="h-9 w-auto" />
-                      <span className="dd-prop-tile-label">{p.label.split(" ").slice(-1)[0]}</span>
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </motion.ul>
+            </div>
           </div>
 
-          {/* ── Right: on stage ─────────────────────────────────────── */}
+          {/* ── Right: the diorama ──────────────────────────────────── */}
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-[min(15rem,52vw)] sm:w-[min(17rem,46vw)] lg:w-full lg:max-w-[19rem]"
+            className="dd-stage order-2"
           >
+            {/* Her feet sit on the floor: the asset carries 12px of empty
+                pixels below the soles, so the bottom offset allows for it. */}
             <img
               src="/image/home/stance.webp"
               width={900}
               height={1435}
               alt="Dasha Day on stage in a rhinestone dress, holding a microphone stand"
-              className="w-full drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)]"
+              className="dd-stage-figure"
             />
+
+            {PROPS.map((p) => (
+              <Prop key={p.id} p={p} />
+            ))}
           </motion.div>
         </div>
       </div>
