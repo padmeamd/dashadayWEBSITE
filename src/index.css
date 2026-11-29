@@ -667,6 +667,14 @@
   95%           { transform: scaleY(0.08); }
 }
 
+/* The ball clouds and clears, the way one is supposed to. */
+.dd-anim-glow { animation: dd-glow 9s ease-in-out infinite; }
+
+@keyframes dd-glow {
+  0%, 100% { filter: brightness(1); transform: translateY(0); }
+  50%      { filter: brightness(1.18); transform: translateY(-4%); }
+}
+
 /* The camera leans, and takes its picture when touched. */
 .dd-anim-tilt { animation: dd-tilt 13s ease-in-out infinite; }
 .dd-prop:hover .dd-anim-tilt,
@@ -708,6 +716,7 @@
   .dd-anim-float,
   .dd-anim-blink,
   .dd-anim-tilt,
+  .dd-anim-glow,
   .dd-prop:hover .dd-anim-spin,
   .dd-prop:hover .dd-anim-tilt,
   .dd-prop:active .dd-anim-spin,

@@ -72,6 +72,21 @@ const PROPS = [
     size: "w-[15%]",
   },
   {
+    id: "quiz",
+    to: "/things-i-shouldnt-say/discover-your-society",
+    kind: "route" as const,
+    img: "/image/home/crystal.webp",
+    w: 584,
+    h: 578,
+    label: "Find your society",
+    motion: "dd-anim-glow",
+    /* Lower centre-left, between the vinyl and her feet: the ball is the
+       one prop that asks a question, so it sits closest to her. */
+    x: 31,
+    y: 92,
+    size: "w-[12%]",
+  },
+  {
     id: "videos",
     to: "#videos",
     kind: "section" as const,

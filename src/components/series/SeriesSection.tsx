@@ -73,26 +73,6 @@ const SeriesSection = () => (
     aria-labelledby={TITLE_ID}
     className="relative z-10 scroll-mt-24 overflow-hidden border-y border-ivory/[0.07] bg-[hsl(var(--charcoal))] md:scroll-mt-28"
   >
-    {/* The crystal ball and the eye: two quiet marks for the part of the
-        site that deals in prophecy. Kept to the margins. */}
-    <img
-      src="/image/home/crystal.webp"
-      width={600}
-      height={610}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      className="pointer-events-none absolute right-4 top-14 hidden w-20 opacity-25 lg:block xl:right-8 xl:w-24"
-    />
-    <img
-      src="/image/home/eye.webp"
-      width={700}
-      height={476}
-      alt=""
-      aria-hidden
-      loading="lazy"
-      className="pointer-events-none absolute left-4 bottom-16 hidden w-24 opacity-20 lg:block xl:left-8 xl:w-28"
-    />
     {/* Atmosphere: burgundy pools + candle warmth, all non-interactive */}
     <div
       aria-hidden
