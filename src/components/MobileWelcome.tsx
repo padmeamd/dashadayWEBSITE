@@ -30,6 +30,8 @@ const ORDINAL = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
 type Screen = "doors" | "music" | "series";
 
 type Choice = {
+  /** Площадки, названные прямо на карточке. */
+  where?: string;
   key: string;
   label: string;
   hint: string;
@@ -195,7 +197,7 @@ const MobileWelcome = () => {
   const rise = (delay: number) => ({
     initial: still ? { opacity: 0 } : { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: still ? 0 : 0.5, delay: still ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: still ? 0 : 0.5, delay: still ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
   });
 
   const swap = still
@@ -209,29 +211,34 @@ const MobileWelcome = () => {
       : latestEpisode.title
     : "Things I Shouldn't Say";
 
-  const choices: Choice[] = [
-    {
-      key: "music",
-      label: "Listen to my music",
-      hint: "The album, and the new single",
-      art: ALBUM.cover,
-      onClick: () => setScreen("music"),
-    },
+  /* Две двери, в которые идут, и три ссылки, которые просто должны быть
+     под рукой. Раньше все пятеро были одинаковыми карточками, и главное
+     тонуло среди прочего; теперь у сериала и музыки своя величина, и на
+     каждой написано, где именно смотреть и слушать — это и был вопрос,
+     на который попап не отвечал. */
+  const mainChoices: Choice[] = [
     {
       key: "series",
       label: "Watch my series",
-      hint: `${episodeLabel} — and where to watch the rest`,
-      /* Its own still, so the card shows the chapter it opens. */
+      hint: episodeLabel,
+      where: "YouTube · Telegram",
       art: "/image/series/episode-02.jpg",
-      /* Straight to the series page. It used to open a panel inside this
-         popup listing the same three platforms; the page now does that
-         properly, with the chapters, the theatre and the guide around it,
-         so the extra step only stood between the reader and all of it. */
       onClick: () => {
         close();
         navigate(SERIES_ROUTE);
       },
     },
+    {
+      key: "music",
+      label: "Listen to my music",
+      hint: `The album, and ${LATEST_RELEASE.title}`,
+      where: "Spotify · Apple Music",
+      art: ALBUM.cover,
+      onClick: () => setScreen("music"),
+    },
+  ];
+
+  const moreChoices: Choice[] = [
     {
       key: "support",
       label: "Support the project",
@@ -252,25 +259,57 @@ const MobileWelcome = () => {
       label: "Media kit",
       hint: "For press and collaborators",
       art: LATEST_RELEASE.cover,
-      /* A static folder, not a route — a full load is correct here. */
       href: "/media-kit/",
       external: false,
     },
   ];
 
-  /* One card, one size. A fixed minimum rather than stretch, so the fifth
-     can be centred in the last row without growing to fill it. */
-  const cardClass =
-    "group flex min-h-[112px] flex-col rounded-[4px] border border-gold/30 p-3 text-left " +
-    "transition-colors duration-300 hover:border-gold/80 focus-visible:border-gold " +
+  /* Главная карточка: обложка во всю ширину, а не значок в углу. Сорок
+     пикселей в углу и были той дешевизной — картинка ничего не
+     показывала и только занимала место. */
+  const mainCardClass =
+    "group relative flex flex-col overflow-hidden rounded-[5px] border border-gold/35 " +
+    "text-left transition-colors duration-300 hover:border-gold/80 focus-visible:border-gold " +
     "focus-visible:outline-none";
+  const mainCardStyle = {
+    background: "linear-gradient(160deg, hsl(var(--burgundy)/0.5), hsl(var(--night)) 78%)",
+  };
+  /* Та же подложка под строками экрана «где слушать». */
   const cardStyle = {
     background: "linear-gradient(155deg, hsl(var(--burgundy)/0.45), hsl(var(--night)) 80%)",
   };
 
-  /* Three ways in, in the order they actually happen: the channel first,
-     YouTube later, and membership for seeing either before everyone else.
-     Wording follows EPISODES, so it stays true as chapters move. */
+  /* Остальное — строкой, без картинок: это ссылки, а не выбор. */
+  const rowClass =
+    "group flex min-h-11 w-full items-baseline justify-between gap-3 border-b " +
+    "border-ivory/10 py-2.5 text-left transition-colors duration-300 " +
+    "hover:border-gold/40 focus-visible:border-gold focus-visible:outline-none";
+
+  const mainCardBody = (c: Choice) => (
+    <>
+      <img
+        src={c.art}
+        alt=""
+        aria-hidden
+        className="h-[104px] w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+      />
+      <span className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+        <span className="block font-serif text-[15px] leading-[1.15] text-ivory transition-colors duration-300 group-hover:text-gold">
+          {c.label}
+        </span>
+        <span className="mt-1 block font-sans text-[10px] font-light leading-snug text-ivory/55">
+          {c.hint}
+        </span>
+        {c.where ? (
+          /* Прямой ответ на «а где смотреть» — без лишнего шага. */
+          <span className="mt-2 block font-sans text-[9px] uppercase tracking-[0.18em] text-gold/75">
+            {c.where}
+          </span>
+        ) : null}
+      </span>
+    </>
+  );
+
   const seriesWays = [
     {
       key: "youtube",
@@ -320,20 +359,12 @@ const MobileWelcome = () => {
     </>
   );
 
-  const cardBody = (c: Choice) => (
+  const rowBody = (c: Choice) => (
     <>
-      <img
-        src={c.art}
-        alt=""
-        aria-hidden
-        width={38}
-        height={38}
-        className="h-[38px] w-[38px] shrink-0 rounded-[2px] border border-gold/35 object-cover"
-      />
-      <span className="mt-2.5 block font-serif text-[13.5px] leading-[1.15] text-ivory transition-colors duration-300 group-hover:text-gold">
+      <span className="font-serif text-[13px] leading-tight text-ivory/90 transition-colors duration-300 group-hover:text-gold">
         {c.label}
       </span>
-      <span className="mt-1 block font-sans text-[9.5px] font-light leading-snug text-ivory/55">
+      <span className="shrink-0 font-sans text-[9px] font-light leading-tight text-ivory/45">
         {c.hint}
       </span>
     </>
@@ -362,7 +393,7 @@ const MobileWelcome = () => {
             initial={still ? { opacity: 0 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={still ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            transition={{ duration: still ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: still ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] as const }}
             className="absolute inset-y-0 left-0 right-0 mx-auto max-w-[430px] bg-night"
             style={{ boxShadow: "0 0 90px -20px hsl(var(--burgundy)/0.9)" }}
           >
@@ -397,7 +428,7 @@ const MobileWelcome = () => {
                   alt={PORTRAIT_ALT}
                   initial={still ? { opacity: 0 } : { opacity: 0, scale: 1.07 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: still ? 0 : 1.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: still ? 0 : 1.5, ease: [0.22, 1, 0.36, 1] as const }}
                   className="h-full w-full object-cover"
                   style={{ objectPosition: onPanel ? "center 4%" : "center 20%" }}
                 />
@@ -471,19 +502,14 @@ const MobileWelcome = () => {
                         secret on the other.
                       </motion.p>
 
+                      {/* Два главных пути — рядом, в полную величину. */}
                       <div className="mt-4 grid grid-cols-2 gap-2.5">
-                        {choices.map((c, i) => {
-                          /* The odd one out keeps the others' width and sits
-                             in the middle rather than stretching the row. */
-                          const lone =
-                            choices.length % 2 === 1 && i === choices.length - 1
-                              ? "col-span-2 w-[calc(50%-0.3125rem)] justify-self-center"
-                              : "";
+                        {mainChoices.map((c, i) => {
                           const props = {
                             ...rise(0.66 + i * 0.07),
                             whileTap: still ? undefined : { scale: 0.97 },
-                            className: `${cardClass} ${lone}`,
-                            style: cardStyle,
+                            className: mainCardClass,
+                            style: mainCardStyle,
                           };
                           return c.href ? (
                             <motion.a
@@ -493,11 +519,37 @@ const MobileWelcome = () => {
                               {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                               onClick={close}
                             >
-                              {cardBody(c)}
+                              {mainCardBody(c)}
                             </motion.a>
                           ) : (
                             <motion.button key={c.key} {...props} type="button" onClick={c.onClick}>
-                              {cardBody(c)}
+                              {mainCardBody(c)}
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+
+                      {/* Остальное — строками: нужное под рукой, но не
+                          спорящее за внимание с двумя главными. */}
+                      <div className="mt-4">
+                        {moreChoices.map((c, i) => {
+                          const props = {
+                            ...rise(0.82 + i * 0.05),
+                            className: rowClass,
+                          };
+                          return c.href ? (
+                            <motion.a
+                              key={c.key}
+                              {...props}
+                              href={c.href}
+                              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                              onClick={close}
+                            >
+                              {rowBody(c)}
+                            </motion.a>
+                          ) : (
+                            <motion.button key={c.key} {...props} type="button" onClick={c.onClick}>
+                              {rowBody(c)}
                             </motion.button>
                           );
                         })}
