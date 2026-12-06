@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { Menu, X } from "lucide-react";
 import { SITE_NAV_ITEMS } from "@/data/siteNav";
 import { cn } from "@/lib/utils";
+import { SERIES_LINKS } from "@/data/series";
 
 type SiteHeaderProps = {
   variant?: "cinematic" | "page";
@@ -159,10 +160,10 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
   const isCinematic = variant === "cinematic";
 
   const linkClass = cn(
-    // py-2.5 lifts every nav item from a 20px line of text to a 44px target and
-    // gives keyboards something visible to land on. twMerge lets the mobile
-    // menu's own py-4 win, so the drawer is unaffected.
-    "inline-flex items-center py-2.5 font-serif font-light uppercase transition-colors duration-500 hover:text-ivory",
+    // min-h-11 держит 44px независимо от кегля: на планшете шрифт в
+    // строке мельче, и одного py-2.5 не хватало — выходило 40px.
+    // twMerge lets the mobile menu's own py-4 win, so the drawer is unaffected.
+    "inline-flex min-h-11 items-center py-2.5 font-serif font-light uppercase transition-colors duration-500 hover:text-ivory",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
     isCinematic
       ? "text-[14px] tracking-[0.24em] text-ivory/[0.88] md:text-[13px] md:tracking-[0.18em] lg:text-[14px] lg:tracking-[0.2em] xl:text-[16px] xl:tracking-[0.26em]"
@@ -211,28 +212,40 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
             DashaDay
           </Link>
 
-          <nav className="hidden items-center gap-x-4 md:flex lg:gap-x-5 xl:gap-x-7" aria-label="Primary">
+          <nav className="hidden items-center gap-x-3 md:flex lg:gap-x-4 xl:gap-x-5" aria-label="Primary">
             {SITE_NAV_ITEMS.map((item) =>
               item.type === "section" ? (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => goToSection(item.href)}
-                  className={cn(linkClass, glow, "uppercase")}
+                  className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}
                 >
                   {item.label}
                 </button>
               ) : item.type === "external" ? (
-                <a key={item.label} href={item.href} className={cn(linkClass, glow, "uppercase")}>
+                <a key={item.label} href={item.href} className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}>
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.label} to={item.href} className={cn(linkClass, glow, "uppercase")}>
+                <Link key={item.label} to={item.href} className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}>
                   {item.label}
                 </Link>
               )
             )}
           </nav>
+
+          {/* Главное коммерческое действие стоит снаружи и на телефоне
+              тоже: прятать его в гамбургер — значит прятать выручку. */}
+          <a
+            href={SERIES_LINKS.membership}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dd-member-btn"
+          >
+            <span className="hidden sm:inline">Become a member</span>
+            <span className="sm:hidden">Join</span>
+          </a>
 
           <button
             type="button"

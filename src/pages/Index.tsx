@@ -1,6 +1,9 @@
 import FilmGrain from "@/components/FilmGrain";
 import LightLeaksOverlay from "@/components/LightLeaksOverlay";
 import HomeHero from "@/components/HomeHero";
+import FeaturedSeries from "@/components/FeaturedSeries";
+import MembershipSection from "@/components/MembershipSection";
+import GuideSection from "@/components/GuideSection";
 import HeroRoomIndex from "@/components/HeroRoomIndex";
 import NewSingleSection from "@/components/NewSingleSection";
 import SeriesSection from "@/components/series/SeriesSection";
@@ -37,6 +40,9 @@ const Index = () => {
       <LightLeaksOverlay />
       {/* Who she is ───────────────────────────────────────────────── */}
       <HomeHero />
+      <FeaturedSeries />
+      <MembershipSection />
+      <GuideSection />
       <HeroRoomIndex />
 
       {/* What she has made, newest first ───────────────────────────── */}

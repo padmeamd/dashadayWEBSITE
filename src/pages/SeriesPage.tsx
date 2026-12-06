@@ -6,6 +6,7 @@ import Seo from "@/components/Seo";
 import Societies from "@/components/alderwick/Societies";
 
 import Overture from "@/components/theatre/Overture";
+import SeriesActions from "@/components/theatre/SeriesActions";
 import MobileTheatre from "@/components/theatre/MobileTheatre";
 import WhereToWatch from "@/components/theatre/WhereToWatch";
 import AlderwickAct from "@/components/theatre/AlderwickAct";
@@ -48,6 +49,7 @@ const SeriesPage = () => (
 
     <MobileTheatre />
     <Overture />
+    <SeriesActions />
     <WhereToWatch />
     <AlderwickAct />
     <Chapters />

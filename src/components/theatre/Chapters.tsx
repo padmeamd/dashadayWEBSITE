@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 
 import { STAGE } from "@/data/theatre";
 import { EPISODES, SERIES_LINKS } from "@/data/series";
@@ -98,11 +98,20 @@ const Chapters = () => {
                     {episode.title ?? `Chapter ${episode.number}`}
                   </h3>
 
-                  <p
-                    className="mt-2 text-[0.76rem] font-medium uppercase tracking-[0.16em]"
-                    style={{ color: "var(--tf-gold-bright)" }}
-                  >
-                    {episode.statusLabel}
+                  <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className={`tf-access tf-access--${episode.status}`}>
+                      {episode.status === "streaming"
+                        ? "Free to watch"
+                        : episode.status === "early-access"
+                          ? (<><Lock className="tf-access-lock" strokeWidth={1.7} aria-hidden /> Members only</>)
+                          : "Coming soon"}
+                    </span>
+                    <span
+                      className="text-[0.74rem] font-medium uppercase tracking-[0.14em]"
+                      style={{ color: "var(--tf-gold-bright)" }}
+                    >
+                      {episode.statusLabel}
+                    </span>
                   </p>
 
                   {episode.description && (

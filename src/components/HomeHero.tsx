@@ -2,7 +2,11 @@ import type { CSSProperties, MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { SERIES_ROUTE } from "@/data/series";
+import {
+  SERIES_LINKS,
+  SERIES_ROUTE,
+  getLatestPublicRelease,
+} from "@/data/series";
 
 /**
  * THE OPENING STAGE.
@@ -94,6 +98,9 @@ const PROPS = [
 
 const HomeHero = () => {
   const reduced = useReducedMotion();
+  /* Берётся из данных серий, а не вписывается руками: выйдет новая
+     глава — кнопка поедет за ней сама. */
+  const latest = getLatestPublicRelease();
 
   const rise = (delay: number) => ({
     initial: reduced ? false : { opacity: 0, y: 14 },
@@ -184,6 +191,10 @@ const HomeHero = () => {
             <motion.p {...rise(0.15)} className="dd-hero-kicker mt-4">
               Artist · Musician · Filmmaker
             </motion.p>
+
+            <motion.p {...rise(0.22)} className="dd-hero-line">
+              Enter the world of <em>Things I Shouldn&apos;t Say</em>.
+            </motion.p>
             </div>
 
             <div className="order-3 lg:contents">
@@ -191,22 +202,39 @@ const HomeHero = () => {
               {...rise(0.3)}
               className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:gap-4 sm:justify-center lg:justify-start"
             >
-              <a href="#music" onClick={toSection("#music")} className="dd-btn dd-btn--gold">
-                Explore my music
+              {/* Люди приходят из соцсетей за новой главой — она и стоит
+                  первой кнопкой, а не музыка. */}
+              {latest?.watchHref ? (
+                <a
+                  href={latest.watchHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dd-btn dd-btn--gold"
+                >
+                  Watch latest episode
+                </a>
+              ) : (
+                <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
+                  Watch latest episode
+                </Link>
+              )}
+              <a
+                href={SERIES_LINKS.membership}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dd-btn"
+              >
+                Become a member
               </a>
-              <Link to={SERIES_ROUTE} className="dd-btn">
-                Watch my series
-              </Link>
             </motion.div>
 
-            <motion.p {...rise(0.45)} className="mt-6">
-              <Link to={SERIES_ROUTE} className="dd-hero-teaser">
-                <span className="dd-hero-teaser-eyebrow">The original series</span>
-                <span className="dd-hero-teaser-title">Things I Shouldn&apos;t Say</span>
-                <span className="dd-hero-teaser-line">
-                  A dark academia mystery at Alderwick University →
-                </span>
-              </Link>
+            <motion.p {...rise(0.45)} className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:justify-start">
+              <a href="#ai-guide" onClick={toSection("#ai-guide")} className="dd-hero-quiet">
+                Get the AI filmmaking guide →
+              </a>
+              <a href="#music" onClick={toSection("#music")} className="dd-hero-quiet">
+                Discover my music →
+              </a>
             </motion.p>
             </div>
           </div>

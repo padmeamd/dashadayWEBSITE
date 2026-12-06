@@ -719,3 +719,97 @@
 @media (min-width: 768px) {
   .theatre { --tf-header: 5.3rem; }
 }
+
+/* ── Метка доступа у главы ───────────────────────────────────────────────
+   Зритель должен видеть одним взглядом, можно ли смотреть сейчас. Три
+   состояния, три цвета, и замок там, где он правда есть. */
+
+.tf-access {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.tf-access-lock { width: 0.78rem; height: 0.78rem; }
+
+/* Бесплатно — спокойный зелёный, он не спорит с золотом. */
+.tf-access--streaming { color: #8db88a; }
+
+/* Для участников — золото: то же, чем помечены все платные двери. */
+.tf-access--early-access { color: var(--tf-gold-bright, #cdab6e); }
+
+/* Скоро — приглушённо, это ещё не предложение. */
+.tf-access--upcoming { color: rgba(233, 221, 198, 0.5); }
+
+/* ── Четыре двери наверху страницы сериала ─────────────────────────── */
+
+.tf-actions {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2rem) 1.25rem;
+}
+
+.tf-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0 1.1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tf-ivory, #e9ddc6);
+  border: 1px solid rgba(183, 150, 92, 0.45);
+  border-radius: 2px;
+  background: rgba(25, 21, 17, 0.5);
+  transition: border-color 0.3s ease, background 0.3s ease, filter 0.3s ease;
+}
+
+.tf-action:hover,
+.tf-action:focus-visible {
+  border-color: var(--tf-gold-bright, #cdab6e);
+  background: rgba(87, 33, 45, 0.4);
+}
+
+.tf-action--primary {
+  color: #1a1208;
+  background: linear-gradient(145deg, #e3c37a, #c9a227);
+  border-color: rgba(240, 214, 150, 0.6);
+}
+
+.tf-action--gold { color: var(--tf-gold-bright, #cdab6e); border-color: rgba(205, 171, 110, 0.6); }
+
+.tf-action--primary:hover,
+.tf-action--primary:focus-visible { filter: brightness(1.08); background: linear-gradient(145deg, #e8cb8a, #d0a92c); }
+
+.tf-action--quiet {
+  border-color: transparent;
+  background: none;
+  color: rgba(233, 221, 198, 0.6);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+.tf-action--quiet:hover,
+.tf-action--quiet:focus-visible { color: var(--tf-gold-bright, #cdab6e); background: none; }
+
+@media (max-width: 520px) {
+  .tf-actions { gap: 0.5rem; }
+  .tf-action { flex: 1 1 100%; }
+}

@@ -766,3 +766,457 @@
     animation: none !important;
   }
 }
+
+/* ── Кнопка членства ─────────────────────────────────────────────────────
+   Главное коммерческое действие: тёплое золото, видно всегда, на
+   телефоне стоит снаружи гамбургера. */
+
+.dd-member-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1a1208;
+  background: linear-gradient(145deg, #e3c37a, #c9a227 62%, #b08d1f);
+  border: 1px solid rgba(240, 214, 150, 0.6);
+  border-radius: 2px;
+  box-shadow: 0 2px 14px rgba(201, 162, 39, 0.3);
+  transition: filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dd-member-btn:hover,
+.dd-member-btn:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 3px 20px rgba(201, 162, 39, 0.45);
+}
+
+.dd-member-btn:focus-visible {
+  outline: 2px solid #f0d696;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .dd-member-btn { min-height: 2.75rem; padding: 0 1.15rem; margin-right: 0; margin-left: 0.75rem; }
+}
+
+/* Строка под именем и две тихие ссылки под кнопками. */
+.dd-hero-line {
+  margin-top: 0.7rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  line-height: 1.45;
+  color: rgba(242, 233, 220, 0.86);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+.dd-hero-line em { font-style: italic; color: #f3e3c0; }
+
+.dd-hero-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: rgba(242, 233, 220, 0.72);
+  transition: color 0.3s ease;
+}
+
+.dd-hero-quiet:hover,
+.dd-hero-quiet:focus-visible { color: #e3c37a; }
+
+/* ── Витрина сериала ─────────────────────────────────────────────────────
+   Не каталог: одна афиша, новейшая глава и две двери. Полный список
+   живёт на странице сериала. */
+
+.dd-feature {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(87, 33, 45, 0.3), transparent 70%),
+    hsl(var(--night));
+  border-top: 1px solid rgba(201, 162, 39, 0.14);
+}
+
+.dd-feature-inner {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .dd-feature-inner { grid-template-columns: 1.05fr 1fr; align-items: center; }
+}
+
+.dd-feature-art {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: 3px;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+.dd-feature-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.3rem 0.65rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1208;
+  background: linear-gradient(145deg, #e3c37a, #c9a227);
+  border-radius: 2px;
+}
+
+.dd-feature-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.dd-feature-title {
+  margin-top: 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+  line-height: 1.1;
+  color: #f2e9dc;
+}
+
+.dd-feature-text {
+  margin-top: 0.85rem;
+  max-width: 34rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: rgba(242, 233, 220, 0.72);
+}
+
+.dd-feature-latest {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 1.35rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid rgba(201, 162, 39, 0.5);
+}
+
+.dd-feature-latest-label {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.8);
+}
+
+.dd-feature-latest-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  color: #f2e9dc;
+}
+
+.dd-feature-latest-meta {
+  font-size: 0.8rem;
+  color: rgba(242, 233, 220, 0.55);
+}
+
+.dd-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.dd-feature-free {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: rgba(242, 233, 220, 0.5);
+}
+
+/* Приглашение рядом с закрытой главой, а не общим баннером. */
+.dd-feature-member {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  background: linear-gradient(140deg, rgba(87, 33, 45, 0.32), rgba(20, 15, 36, 0.5));
+  border-radius: 3px;
+}
+
+.dd-feature-lock { width: 1.1rem; height: 1.1rem; flex-shrink: 0; color: #c9a227; }
+
+.dd-feature-member-line {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.95rem;
+  color: #f2e9dc;
+}
+
+.dd-feature-member-note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(242, 233, 220, 0.6);
+}
+
+.dd-feature-member-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0 0.95rem;
+  flex-shrink: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1a1208;
+  background: linear-gradient(145deg, #e3c37a, #c9a227);
+  border-radius: 2px;
+  transition: filter 0.3s ease;
+}
+
+.dd-feature-member-cta:hover,
+.dd-feature-member-cta:focus-visible { filter: brightness(1.1); }
+
+@media (max-width: 560px) {
+  .dd-feature-member { flex-wrap: wrap; }
+  .dd-feature-member-cta { margin-left: 0; width: 100%; justify-content: center; }
+}
+
+/* ── Членство: приглашение за занавес ───────────────────────────────── */
+
+.dd-member-sec {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 40%, rgba(87, 33, 45, 0.5), transparent 72%),
+    hsl(var(--night));
+  border-block: 1px solid rgba(201, 162, 39, 0.16);
+  text-align: center;
+}
+
+/* Бархат по краям — занавес, из-за которого выходит текст. */
+.dd-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(2.5rem, 9vw, 7rem);
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(87, 33, 45, 0.78), transparent);
+}
+
+.dd-curtain--left { left: 0; }
+.dd-curtain--right { right: 0; transform: scaleX(-1); }
+
+.dd-member-inner { position: relative; max-width: 36rem; margin-inline: auto; }
+
+.dd-member-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.dd-member-title {
+  margin-top: 0.55rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  color: #f2e9dc;
+}
+
+.dd-member-quote {
+  margin-top: 0.8rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.6vw, 1.15rem);
+  color: rgba(227, 195, 122, 0.9);
+}
+
+.dd-member-desc {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(242, 233, 220, 0.72);
+}
+
+.dd-member-list {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.dd-member-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(242, 233, 220, 0.86);
+}
+
+.dd-member-tick { width: 1rem; height: 1rem; margin-top: 0.2rem; flex-shrink: 0; color: #c9a227; }
+
+.dd-member-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.6rem;
+}
+
+.dd-member-figure {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  color: #f3e3c0;
+}
+
+.dd-member-interval {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: rgba(242, 233, 220, 0.6);
+}
+
+.dd-member-actions { display: flex; justify-content: center; margin-top: 1.3rem; }
+
+.dd-member-already {
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.48);
+}
+
+/* ── Гайд по ИИ-съёмке ──────────────────────────────────────────────── */
+
+.dd-guide {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+  background: hsl(var(--night));
+  border-bottom: 1px solid rgba(201, 162, 39, 0.14);
+}
+
+.dd-guide-inner {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  max-width: 64rem;
+  margin-inline: auto;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .dd-guide-inner { grid-template-columns: 1fr 1.05fr; }
+}
+
+.dd-guide-art {
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.26);
+  border-radius: 3px;
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.dd-guide-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.dd-guide-title {
+  margin-top: 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+  line-height: 1.12;
+  color: #f2e9dc;
+}
+
+.dd-guide-question {
+  margin-top: 0.8rem;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: rgba(242, 233, 220, 0.78);
+}
+
+.dd-guide-sub {
+  margin-top: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.55);
+}
+
+.dd-guide-actions { margin-top: 1.4rem; }
+
+/* ── Панель действий на телефоне ────────────────────────────────────────
+   Только на узком экране и только после первого экрана: наверху те же
+   две кнопки уже есть, и накрывать ими картинку незачем. */
+
+.dd-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(0deg, rgba(16, 11, 28, 0.97), rgba(16, 11, 28, 0.88));
+  border-top: 1px solid rgba(201, 162, 39, 0.26);
+  transform: translateY(110%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dd-bar--in { transform: translateY(0); }
+
+@media (min-width: 768px) {
+  .dd-bar { display: none; }
+}
+
+.dd-bar-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f2e9dc;
+  border: 1px solid rgba(242, 233, 220, 0.3);
+  border-radius: 2px;
+}
+
+.dd-bar-btn--gold {
+  color: #1a1208;
+  background: linear-gradient(145deg, #e3c37a, #c9a227);
+  border-color: rgba(240, 214, 150, 0.6);
+}
+
+.dd-bar-btn:focus-visible { outline: 2px solid #f0d696; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-bar { transition: none; }
+}

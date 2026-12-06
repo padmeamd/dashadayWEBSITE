@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
+import MobileActionBar from "@/components/MobileActionBar";
 import Seo from "@/components/Seo";
 import Index from "./pages/Index";
 import Listen from "./pages/Listen";
@@ -33,6 +34,7 @@ function AppRoutes() {
           site navigation is not decoration to be hidden behind a
           theatre curtain. */}
       <SiteHeader variant="page" />
+      <MobileActionBar />
       <div
         className="pt-[max(4.25rem,calc(3.5rem+env(safe-area-inset-top,0px)))] md:pt-[max(5rem,calc(4rem+env(safe-area-inset-top,0px)))]"
       >
