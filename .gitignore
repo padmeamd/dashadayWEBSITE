@@ -35,3 +35,8 @@ src/components/alderwick/*.png
 
 # Временная папка для публикации артефакта.
 .artifact-review/
+
+# Исходники картинок: в сборку идут сжатые копии из public/image, а
+# оригиналы по два мегабайта репозиторию ни к чему.
+src/WEBSITE MAIN PAGE PICS/
+*.zip

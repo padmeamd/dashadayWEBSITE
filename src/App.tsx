@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import Seo from "@/components/Seo";
 import Index from "./pages/Index";
@@ -26,19 +26,15 @@ import SocietyQuizPage from "./pages/SocietyQuizPage";
 const queryClient = new QueryClient();
 
 function AppRoutes() {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
-
   return (
     <>
       <Seo />
-      {!isHome ? <SiteHeader variant="page" /> : null}
+      {/* The header stays on every page, the homepage included: the
+          site navigation is not decoration to be hidden behind a
+          theatre curtain. */}
+      <SiteHeader variant="page" />
       <div
-        className={
-          isHome
-            ? ""
-            : "pt-[max(4.25rem,calc(3.5rem+env(safe-area-inset-top,0px)))] md:pt-[max(5rem,calc(4rem+env(safe-area-inset-top,0px)))]"
-        }
+        className="pt-[max(4.25rem,calc(3.5rem+env(safe-area-inset-top,0px)))] md:pt-[max(5rem,calc(4rem+env(safe-area-inset-top,0px)))]"
       >
         <Routes>
           <Route path="/" element={<Index />} />

@@ -121,7 +121,7 @@ const LinksStrip = () => (
       >
         <Link
           to="/links"
-          className="inline-flex items-center gap-2 border border-gold/20 px-6 py-2.5 text-[11px] tracking-[0.25em] uppercase text-gold/50 transition-all duration-400 hover:bg-gold/[0.06] hover:border-gold/35 hover:text-gold/70"
+          className="inline-flex min-h-11 items-center gap-2 border border-gold/20 px-6 py-2.5 text-[11px] tracking-[0.25em] uppercase text-gold/50 transition-all duration-400 hover:bg-gold/[0.06] hover:border-gold/35 hover:text-gold/70"
         >
           See All Links
           <ArrowRight className="w-3.5 h-3.5" />

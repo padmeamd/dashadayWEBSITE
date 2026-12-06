@@ -27,7 +27,11 @@ const AboutStrip = () => {
   });
 
   return (
-    <section ref={ref} className="relative z-10 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 sm:pb-6">
+    <section
+      id="about"
+      ref={ref}
+      className="relative z-10 scroll-mt-24 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 sm:pb-6 md:scroll-mt-28"
+    >
       <motion.div
         {...rise(0)}
         className="relative mx-auto max-w-5xl overflow-hidden rounded-sm border border-ivory/10"
@@ -90,7 +94,10 @@ const AboutStrip = () => {
               extends beyond music into an original cinematic mystery series, bringing
               her songs, characters and stories into one interconnected universe.
               Through DAYD Media she handles the creative direction, film and digital
-              projects behind it.
+              projects behind it. The series is made with AI filmmaking tools
+              alongside ordinary editing craft: the tools render the frames, while
+              the continuity, the performances on the page and the shape of the
+              mystery are hers.
             </p>
             <p className="pt-1">
               <a

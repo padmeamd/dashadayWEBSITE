@@ -46,8 +46,28 @@ const MusicSection = () => {
     <section
       id="music"
       ref={ref}
-      className="section-cinematic band-tight bg-night"
+      className="section-cinematic band-tight relative overflow-hidden bg-night"
     >
+      {/* Two props from the paper theatre, set well away from the type:
+          they mark the section, they do not sit under its words. */}
+      <img
+        src="/image/home/vinyl.webp"
+        width={700}
+        height={712}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        className="pointer-events-none absolute left-2 top-8 hidden w-24 opacity-30 lg:block xl:left-6 xl:w-32"
+      />
+      <img
+        src="/image/home/mic.webp"
+        width={700}
+        height={700}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        className="pointer-events-none absolute right-3 bottom-14 hidden w-20 opacity-25 lg:block xl:right-8 xl:w-28"
+      />
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
