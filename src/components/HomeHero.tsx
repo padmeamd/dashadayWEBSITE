@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
@@ -38,10 +38,9 @@ const PROPS = [
     h: 476,
     label: "Enter the series",
     motion: "dd-anim-blink",
-    /* Upper left of her head. */
-    x: 17,
-    y: 19,
-    size: "w-[17%]",
+    /* Угол на орбите: ноль наверху, дальше по часовой. */
+    angle: 312,
+    size: "w-[16%]",
   },
   {
     id: "about",
@@ -52,10 +51,8 @@ const PROPS = [
     h: 477,
     label: "About Dasha",
     motion: "dd-anim-float",
-    /* Upper right of her shoulder. */
-    x: 83,
-    y: 24,
-    size: "w-[17%]",
+    angle: 48,
+    size: "w-[16%]",
   },
   {
     id: "music",
@@ -66,10 +63,8 @@ const PROPS = [
     h: 712,
     label: "Listen to my music",
     motion: "dd-anim-spin",
-    /* Resting on the stage floor by her left foot. */
-    x: 19,
-    y: 86,
-    size: "w-[15%]",
+    angle: 230,
+    size: "w-[14%]",
   },
   {
     id: "quiz",
@@ -80,10 +75,7 @@ const PROPS = [
     h: 578,
     label: "Find your society",
     motion: "dd-anim-glow",
-    /* Lower centre-left, between the vinyl and her feet: the ball is the
-       one prop that asks a question, so it sits closest to her. */
-    x: 31,
-    y: 92,
+    angle: 180,
     size: "w-[12%]",
   },
   {
@@ -95,10 +87,8 @@ const PROPS = [
     h: 706,
     label: "Watch my films",
     motion: "dd-anim-tilt",
-    /* Resting on the stage floor by her right foot. */
-    x: 81,
-    y: 87,
-    size: "w-[16%]",
+    angle: 130,
+    size: "w-[15%]",
   },
 ] as const;
 
@@ -120,18 +110,23 @@ const HomeHero = () => {
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
 
-  /** One prop: outer element places it, inner element animates. */
+  /** Один предмет. Три вложенных слоя, и у каждого своя работа:
+      внешний держит угол на орбите, средний крутится вместе со всей
+      каруселью, внутренний отыгрывает поворот назад — иначе предмет
+      ехал бы вверх ногами. Собственная анимация живёт ещё глубже. */
   const Prop = ({ p }: { p: (typeof PROPS)[number] }) => {
     const inner = (
-      <>
-        <span className={`dd-prop-art ${p.motion}`}>
+      <span className="dd-prop-spin">
+        <span className={`dd-prop-art ${p.motion} ${p.size}`}>
           <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="w-full" />
         </span>
+        {/* Подпись видна всегда, а не только под курсором: про предмет
+            должно быть понятно сразу, без наведения. */}
         <span className="dd-prop-label">{p.label}</span>
-      </>
+      </span>
     );
-    const cls = `dd-prop ${p.size}`;
-    const style = { left: `${p.x}%`, top: `${p.y}%` };
+    const cls = "dd-prop";
+    const style = { "--angle": `${p.angle}deg` } as CSSProperties;
 
     return p.kind === "section" ? (
       <a href={p.to} onClick={toSection(p.to)} aria-label={p.label} className={cls} style={style}>
@@ -233,9 +228,12 @@ const HomeHero = () => {
               className="dd-stage-figure"
             />
 
-            {PROPS.map((p) => (
-              <Prop key={p.id} p={p} />
-            ))}
+            {/* Кольцо вращается целиком — предметы обходят её по кругу. */}
+            <div className="dd-orbit" aria-hidden={false}>
+              {PROPS.map((p) => (
+                <Prop key={p.id} p={p} />
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>

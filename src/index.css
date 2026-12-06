@@ -576,32 +576,64 @@
 }
 
 /* ── Props that are doors ────────────────────────────────────────────────
-   Each one is a link, not an ornament: the whole object is the target, and
-   the label appears on hover and on keyboard focus. Positioning lives
-   here; the movement lives on the inner element, so a keyframe can never
-   knock a prop out of its place. */
+   Пять предметов обходят её по кругу. Кольцо задаёт общий оборот, место
+   каждого на нём — свой угол, а внутренний слой отыгрывает поворот
+   назад, чтобы предмет не ехал вверх ногами. Подпись видна всегда. */
 
+.dd-orbit {
+  position: absolute;
+  inset: 0;
+  animation: dd-orbit 96s linear infinite;
+  pointer-events: none;       /* кликается сам предмет, не кольцо */
+}
+
+@keyframes dd-orbit {
+  to { transform: rotate(360deg); }
+}
+
+/* Место на кольце. Сам элемент растянут на всю сцену и повёрнут на свой
+   угол — тогда его верхний край и есть точка на окружности, а радиус
+   задаётся размером сцены, а не размером предмета. Проценты от предмета
+   давали вынос в десяток пикселей, и все пятеро сходились в центр. */
 .dd-prop {
   position: absolute;
-  translate: -50% -50%;
-  line-height: 0;
+  inset: 0;
+  transform: rotate(var(--angle));
+  pointer-events: none;
   z-index: 2;
+  display: block;
+}
+
+/* Сам предмет сидит у верхнего края повёрнутой рамки и отыгрывает оба
+   поворота назад: свой угол и общий ход кольца. */
+.dd-prop-spin {
+  position: absolute;
+  left: 50%;
+  top: 7%;
+  width: 100%;
+  translate: -50% 0;
+  rotate: calc(var(--angle) * -1);
+  pointer-events: auto;
+  animation: dd-orbit-back 96s linear infinite;
+}
+
+@keyframes dd-orbit-back {
+  to { rotate: calc(var(--angle) * -1 - 360deg); }
 }
 
 .dd-prop-art {
   display: block;
-  opacity: 0.92;
+  margin-inline: auto;
+  opacity: 0.94;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
   transition: filter 0.45s ease, opacity 0.45s ease, scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* Hover, focus and touch all light the prop the same way: a phone has no
-   hover, so :active carries it there. */
 .dd-prop:hover .dd-prop-art,
 .dd-prop:focus-visible .dd-prop-art,
 .dd-prop:active .dd-prop-art {
   opacity: 1;
-  scale: 1.07;
+  scale: 1.09;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55))
           drop-shadow(0 0 18px rgba(201, 162, 39, 0.55));
 }
@@ -611,31 +643,35 @@
   outline-offset: 6px;
 }
 
-/* The label sits under its prop and only appears when asked for, so it can
-   never cover Dasha or the copy. */
+/* Подпись всегда на виду, под своим предметом. Фон непрозрачный: она
+   проезжает над сценой, и без него текст терялся бы на светлых местах. */
 .dd-prop-label {
   position: absolute;
   left: 50%;
-  top: calc(100% + 0.45rem);
+  top: calc(100% + 0.35rem);
   transform: translateX(-50%);
-  white-space: nowrap;
+  width: max-content;
+  max-width: 7.5rem;
+  text-align: center;
+  text-wrap: balance;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(0.58rem, 1.5vw, 0.7rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(0.56rem, 1.35vw, 0.66rem);
+  letter-spacing: 0.14em;
   line-height: 1.2;
   text-transform: uppercase;
   color: #f2e9dc;
-  background: rgba(16, 11, 28, 0.88);
-  border: 1px solid rgba(201, 162, 39, 0.35);
-  padding: 0.28rem 0.5rem;
-  opacity: 0;
+  background: rgba(16, 11, 28, 0.9);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  padding: 0.24rem 0.46rem;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: border-color 0.35s ease, color 0.35s ease;
 }
 
 .dd-prop:hover .dd-prop-label,
-.dd-prop:focus-visible .dd-prop-label,
-.dd-prop:active .dd-prop-label { opacity: 1; }
+.dd-prop:focus-visible .dd-prop-label {
+  border-color: var(--dd-gold, #c9a227);
+  color: #fff7e6;
+}
 
 /* ── Paper coming to life ────────────────────────────────────────────────
    Small, slow and physical: cut-outs stirring on a string, not UI. Each
@@ -702,16 +738,20 @@
 }
 
 @media (max-width: 639px) {
+  /* Орбита сжимается сильнее: подписи висят под предметами и на узкой
+     сцене упирались в край. */
+  .dd-prop-spin { top: 13%; }
+  .dd-prop-label { max-width: 5.5rem; font-size: 0.52rem; letter-spacing: 0.08em; }
   .dd-stage {
     width: min(26rem, 96vw);
     aspect-ratio: 1 / 1.15;
   }
   .dd-stage-figure { height: 90%; bottom: 5%; }
-  /* The label would be wider than the stage itself at this size. */
-  .dd-prop-label { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dd-orbit,
+  .dd-prop-spin,
   .dd-anim-spin,
   .dd-anim-float,
   .dd-anim-blink,
