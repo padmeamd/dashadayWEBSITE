@@ -573,6 +573,8 @@
   height: 91%;
   transform: translateX(-50%);
   filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+  z-index: 3;
+  pointer-events: none;   /* сама фигура не перехватывает нажатия */
 }
 
 /* ── Props that are doors ────────────────────────────────────────────────
@@ -600,7 +602,7 @@
   inset: 0;
   transform: rotate(var(--angle));
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
   display: block;
 }
 
