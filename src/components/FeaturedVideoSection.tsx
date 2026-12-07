@@ -113,16 +113,6 @@ const FeaturedVideoSection = () => {
 
   return (
     <section ref={ref} className="band-tight relative overflow-hidden bg-night">
-      {/* A small accent beside the section, never over the thumbnail. */}
-      <img
-        src="/image/home/camera.webp"
-        width={700}
-        height={706}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        className="pointer-events-none absolute left-3 top-16 hidden w-20 opacity-25 lg:block xl:left-8 xl:w-28"
-      />
       {/* Ambient glow */}
       <motion.div
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full"

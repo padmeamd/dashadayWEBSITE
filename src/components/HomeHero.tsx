@@ -209,6 +209,14 @@ const HomeHero = () => {
             <motion.p {...rise(0.28)} className="dd-hero-line">
               A dark academia mystery at Alderwick University.
             </motion.p>
+
+            {/* Отсюда — на саму страницу сериала: кнопка выше ведёт
+                прямо к эпизоду, а узнать о сериале можно здесь. */}
+            <motion.p {...rise(0.3)}>
+              <Link to={SERIES_ROUTE} className="dd-hero-learn">
+                Learn more about the series →
+              </Link>
+            </motion.p>
             </div>
 
             <div className="order-4 lg:contents">

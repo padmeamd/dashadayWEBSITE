@@ -6,7 +6,6 @@ import MembershipSection from "@/components/MembershipSection";
 import GuideSection from "@/components/GuideSection";
 import HeroRoomIndex from "@/components/HeroRoomIndex";
 import NewSingleSection from "@/components/NewSingleSection";
-import SeriesSection from "@/components/series/SeriesSection";
 import NewEpisodePopup from "@/components/series/NewEpisodePopup";
 import MobileWelcome from "@/components/MobileWelcome";
 import SeriesStructuredData from "@/components/series/SeriesStructuredData";
@@ -47,8 +46,6 @@ const Index = () => {
 
       {/* What she has made, newest first ───────────────────────────── */}
       <NewSingleSection />
-      <SectionBlend from="night" to="night" />
-      <SeriesSection />
       <SectionBlend from="night" to="night" />
       {/* The standalone album block stood here: the same cover and the same
           spinning-record device as the new single above it, 820px of it, for a
