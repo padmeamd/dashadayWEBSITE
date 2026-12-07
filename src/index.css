@@ -1530,3 +1530,191 @@
   color: #f4e8d2;
   border-color: #d9bd84;
 }
+
+/* ── Где смотреть: три двери ────────────────────────────────────────────
+   Бесплатное начало, публичное продолжение и ранний доступ. Третья
+   дверь подана теплее — её и продаём, — но это не тариф из дашборда. */
+
+.dd-watch {
+  padding: clamp(2.5rem, 6vw, 4rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(87, 33, 45, 0.26), transparent 70%),
+    hsl(var(--night));
+  border-top: 1px solid rgba(201, 162, 39, 0.14);
+  text-align: center;
+}
+
+.dd-watch-inner { max-width: 60rem; margin-inline: auto; }
+
+.dd-watch-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(217, 189, 132, 0.88);
+}
+
+.dd-watch-lead {
+  margin-top: 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  color: #f2e9dc;
+}
+
+.dd-watch-intro {
+  max-width: 44rem;
+  margin: 0.8rem auto 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(242, 233, 220, 0.72);
+}
+
+.dd-watch-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.9rem;
+  text-align: left;
+}
+
+@media (min-width: 860px) {
+  .dd-watch-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+}
+
+/* ── Одна дверь ─────────────────────────────────────────────────────── */
+
+.dd-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.15rem 1.1rem 1.25rem;
+  border: 1px solid rgba(201, 162, 39, 0.24);
+  border-radius: 3px;
+  background: linear-gradient(160deg, rgba(40, 28, 52, 0.6), rgba(20, 15, 36, 0.75));
+  transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dd-door:hover,
+.dd-door:focus-visible {
+  border-color: rgba(217, 189, 132, 0.7);
+  transform: translateY(-3px);
+}
+
+.dd-door:focus-visible { outline: 2px solid #d9bd84; outline-offset: 3px; }
+
+/* Та, что продаётся: теплее рамка, ключ в углу, цена крупно. */
+.dd-door--featured {
+  border-color: rgba(217, 189, 132, 0.55);
+  background: linear-gradient(160deg, rgba(87, 33, 45, 0.5), rgba(28, 18, 40, 0.85));
+  box-shadow: inset 0 0 0 1px rgba(217, 189, 132, 0.12);
+}
+
+.dd-door-key {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.95rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: rgba(217, 189, 132, 0.6);
+}
+
+.dd-door-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(217, 189, 132, 0.9);
+}
+
+.dd-door-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: #f2e9dc;
+}
+
+.dd-door-body {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.66);
+}
+
+.dd-door-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+.dd-door-figure {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.85rem;
+  color: #f4e8d2;
+}
+
+.dd-door-interval {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(242, 233, 220, 0.6);
+}
+
+.dd-door-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0 0.9rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f2e9dc;
+  border: 1px solid rgba(242, 233, 220, 0.3);
+  border-radius: 2px;
+}
+
+.dd-door--featured .dd-door-cta {
+  color: #1a1208;
+  background: linear-gradient(145deg, #d9bd84, #c0a05f 70%);
+  border-color: rgba(226, 203, 154, 0.5);
+}
+
+.dd-watch-note {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  color: rgba(242, 233, 220, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-door { transition: border-color 0.3s ease; }
+  .dd-door:hover, .dd-door:focus-visible { transform: none; }
+}
+
+.dd-feature-byline {
+  margin-top: 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  color: rgba(217, 189, 132, 0.85);
+}
+
+.dd-feature-tagline {
+  margin-top: 0.7rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(244, 232, 210, 0.86);
+}
+
+/* Короткая справка под кнопками героя: где именно смотреть. */
+.dd-hero-where {
+  max-width: 30rem;
+  margin-top: 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.66);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}

@@ -353,7 +353,7 @@ export const MEMBERSHIP = {
   quote: "Some secrets are revealed only to those who enter first.",
   description:
     "Watch new episodes before their public release, discover behind-the-scenes content, and follow the creation of the series.",
-  price: "£4",
+  price: "$8",
   priceInterval: "per month",
   benefits: [
     "Early access to full episodes",
@@ -361,6 +361,78 @@ export const MEMBERSHIP = {
     "Sneak peeks of upcoming chapters",
   ],
   cta: { label: "Become a Member", href: SERIES_LINKS.membership } satisfies SeriesCta,
+} as const;
+
+/* ── Где смотреть ─────────────────────────────────────────────────────────
+ *
+ * Три двери в одном месте: бесплатное начало, продолжение и ранний
+ * доступ. Тексты здесь, а не в разметке, потому что их показывают и
+ * главная, и страница сериала.
+ */
+
+export const SERIES_BLURB = {
+  heading: "Things I Shouldn't Say",
+  byline: "An original series by DashaDay.",
+  description:
+    "Set within the mysterious world of Alderwick University, Things I " +
+    "Shouldn't Say is a cinematic dark academia mystery exploring forbidden " +
+    "secrets, complicated relationships, dangerous prophecies and secret " +
+    "societies.",
+  tagline: "Some secrets were never meant to be spoken.",
+} as const;
+
+export type WatchOption = {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  body: string;
+  cta: string;
+  href: string;
+  /** Дверь, которую продаём: своя подача, цена и ключ. */
+  featured?: boolean;
+};
+
+export const WHERE_TO_WATCH = {
+  heading: "Where to watch",
+  lead: "The story has only just begun.",
+  intro:
+    "The first two episodes of Things I Shouldn't Say are currently " +
+    "available on YouTube. All subsequent publicly released episodes can be " +
+    "watched on my official Telegram channel.",
+  options: [
+    {
+      id: "youtube",
+      eyebrow: "YouTube",
+      heading: "Start the story",
+      body: "Watch the first two episodes for free on YouTube.",
+      cta: "Watch on YouTube",
+      href: SERIES_LINKS.youtubeEpisodeOne,
+    },
+    {
+      id: "telegram",
+      eyebrow: "Telegram",
+      heading: "Continue the story",
+      body:
+        "Watch the remaining publicly released episodes on my official " +
+        "Telegram channel and stay updated with new releases.",
+      cta: "Watch on Telegram",
+      href: SERIES_LINKS.telegram,
+    },
+    {
+      id: "membership",
+      eyebrow: "Early access",
+      heading: "Be the first to know what happens next.",
+      body:
+        "Why wait for the next public release? Unlock early access to new " +
+        "episodes and experience the story before everyone else.",
+      cta: "Become a member",
+      href: SERIES_LINKS.membership,
+      /* Эта дверь — главная: своя подача, цена и ключ. */
+      featured: true,
+    },
+  ] as WatchOption[],
+  /* Приватную ссылку не печатаем: доступ приходит с чеком. */
+  memberNote: "Already a member? Your access arrives with your Buy Me a Coffee receipt.",
 } as const;
 
 /* ── Follow the story ─────────────────────────────────────────────────────── */

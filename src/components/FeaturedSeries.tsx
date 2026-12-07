@@ -5,6 +5,7 @@ import { Lock } from "lucide-react";
 import {
   EPISODES,
   MEMBERSHIP,
+  SERIES_BLURB,
   SERIES_LINKS,
   SERIES_ROUTE,
   getLatestPublicRelease,
@@ -66,9 +67,16 @@ const FeaturedSeries = () => {
             Things I Shouldn&apos;t Say
           </motion.h2>
 
+          <motion.p {...appear(0.12)} className="dd-feature-byline">
+            {SERIES_BLURB.byline}
+          </motion.p>
+
           <motion.p {...appear(0.15)} className="dd-feature-text">
-            A dark academia mystery at Alderwick University, where every society
-            keeps a secret and the newest arrival is about to learn all of them.
+            {SERIES_BLURB.description}
+          </motion.p>
+
+          <motion.p {...appear(0.18)} className="dd-feature-tagline">
+            {SERIES_BLURB.tagline}
           </motion.p>
 
           {latest ? (

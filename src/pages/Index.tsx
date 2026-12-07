@@ -2,6 +2,7 @@ import FilmGrain from "@/components/FilmGrain";
 import LightLeaksOverlay from "@/components/LightLeaksOverlay";
 import HomeHero from "@/components/HomeHero";
 import FeaturedSeries from "@/components/FeaturedSeries";
+import WhereToWatchSection from "@/components/WhereToWatchSection";
 import MembershipSection from "@/components/MembershipSection";
 import GuideSection from "@/components/GuideSection";
 import HeroRoomIndex from "@/components/HeroRoomIndex";
@@ -40,6 +41,7 @@ const Index = () => {
       {/* Who she is ───────────────────────────────────────────────── */}
       <HomeHero />
       <FeaturedSeries />
+      <WhereToWatchSection />
       <MembershipSection />
       <GuideSection />
       <HeroRoomIndex />

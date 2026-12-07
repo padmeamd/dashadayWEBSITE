@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
 import {
+  MEMBERSHIP,
   SERIES_LINKS,
   SERIES_ROUTE,
   getLatestPublicRelease,
@@ -247,6 +248,23 @@ const HomeHero = () => {
                 Become a member
               </a>
             </motion.div>
+
+            {/* Коротко о трёх дверях — чтобы не искать, где смотреть. */}
+            <motion.p {...rise(0.35)} className="dd-hero-where">
+              Watch the first two episodes on YouTube, continue on Telegram, or
+              unlock early access for just {MEMBERSHIP.price}{" "}
+              {MEMBERSHIP.priceInterval}.
+            </motion.p>
+
+            <motion.p {...rise(0.36)}>
+              <a
+                href="#where-to-watch"
+                onClick={toSection("#where-to-watch")}
+                className="dd-hero-quiet"
+              >
+                Where to watch ↓
+              </a>
+            </motion.p>
 
             {/* Третий товар — тише двух главных, но на виду. */}
             <motion.a

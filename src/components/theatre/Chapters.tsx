@@ -101,7 +101,11 @@ const Chapters = () => {
                   <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className={`tf-access tf-access--${episode.status}`}>
                       {episode.status === "streaming"
-                        ? "Free to watch"
+                        ? /* YouTube или Telegram — по тому, где глава
+                             действительно лежит, а не наугад. */
+                          /youtube/i.test(episode.statusLabel ?? "")
+                          ? "Free on YouTube"
+                          : "Watch on Telegram"
                         : episode.status === "early-access"
                           ? (<><Lock className="tf-access-lock" strokeWidth={1.7} aria-hidden /> Members only</>)
                           : "Coming soon"}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { STAGE } from "@/data/theatre";
-import { GUIDE, SERIES_LINKS } from "@/data/series";
+import { MEMBERSHIP, GUIDE, SERIES_LINKS } from "@/data/series";
 import { SOCIAL_LINKS } from "@/config/site";
 
 /**
@@ -35,7 +35,7 @@ const WAYS = [
   {
     id: "early",
     kicker: "Early access",
-    body: "Watch the opening half of the season early with a monthly membership.",
+    body: "Unlock early access to new episodes and watch before the public release.",
     cta: "Get early access",
     href: SERIES_LINKS.membership,
     art: STAGE.cardTicket,
@@ -44,7 +44,7 @@ const WAYS = [
   {
     id: "telegram",
     kicker: "Telegram",
-    body: "Follow public episode releases and series updates in the Telegram channel.",
+    body: "Watch the remaining publicly released episodes and follow new releases.",
     cta: "Follow on Telegram",
     href: SERIES_LINKS.telegram,
     art: STAGE.cardTelegram,
@@ -53,7 +53,7 @@ const WAYS = [
   {
     id: "youtube",
     kicker: "YouTube",
-    body: "Watch full episodes free on YouTube as they become publicly available.",
+    body: "Watch the first two episodes for free on YouTube.",
     cta: "Watch on YouTube",
     href: SERIES_LINKS.youtube,
     art: STAGE.cardScreen,
@@ -239,6 +239,11 @@ const WhereToWatch = () => {
                       style={{ color: "var(--tf-ivory-soft)" }}
                     >
                       {way.body}
+                      {way.featured ? (
+                        <span className="mt-2 block text-[1.05rem]" style={{ color: "var(--tf-gold-bright)" }}>
+                          {MEMBERSHIP.price} {MEMBERSHIP.priceInterval}
+                        </span>
+                      ) : null}
                     </p>
 
                     <a
