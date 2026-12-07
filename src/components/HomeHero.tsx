@@ -33,45 +33,10 @@ import {
  *  `x`/`y` are percentages of the stage wrapper — her coordinate system,
  *  not the viewport's. `motion` names the small life each one has. */
 const PROPS = [
-  {
-    id: "series",
-    to: SERIES_ROUTE,
-    kind: "route" as const,
-    img: "/image/home/eye.webp",
-    w: 580,
-    h: 476,
-    label: "Enter the series",
-    motion: "dd-anim-blink",
-    /* Угол на орбите: ноль наверху, дальше по часовой. */
-    angle: 312,
-    size: "w-[16%]",
-  },
-  {
-    id: "about",
-    to: "#about",
-    kind: "section" as const,
-    img: "/image/home/sun-moon.webp",
-    w: 587,
-    h: 477,
-    label: "About Dasha",
-    motion: "dd-anim-float",
-    angle: 48,
-    size: "w-[16%]",
-  },
-  {
-    id: "music",
-    to: "#music",
-    kind: "section" as const,
-    img: "/image/home/vinyl.webp",
-    w: 700,
-    h: 712,
-    label: "Listen to my music",
-    motion: "dd-anim-spin",
-    angle: 230,
-    size: "w-[14%]",
-  },
+  /* Левая колонка, сверху вниз. */
   {
     id: "quiz",
+    zone: "left" as const,
     to: "/things-i-shouldnt-say/discover-your-society",
     kind: "route" as const,
     img: "/image/home/crystal.webp",
@@ -79,11 +44,49 @@ const PROPS = [
     h: 578,
     label: "Find your society",
     motion: "dd-anim-glow",
-    angle: 180,
-    size: "w-[12%]",
+    size: "w-[58%]",
+  },
+  {
+    id: "music",
+    zone: "left" as const,
+    to: "#music",
+    kind: "section" as const,
+    img: "/image/home/vinyl.webp",
+    w: 700,
+    h: 712,
+    label: "Listen to music",
+    motion: "dd-anim-spin",
+    size: "w-[66%]",
+  },
+
+  /* Правая колонка, сверху вниз. */
+  {
+    id: "series",
+    zone: "right" as const,
+    to: SERIES_ROUTE,
+    kind: "route" as const,
+    img: "/image/home/eye.webp",
+    w: 580,
+    h: 476,
+    label: "Enter the series",
+    motion: "dd-anim-blink",
+    size: "w-[72%]",
+  },
+  {
+    id: "about",
+    zone: "right" as const,
+    to: "#about",
+    kind: "section" as const,
+    img: "/image/home/sun-moon.webp",
+    w: 587,
+    h: 477,
+    label: "About Dasha",
+    motion: "dd-anim-float",
+    size: "w-[70%]",
   },
   {
     id: "videos",
+    zone: "right" as const,
     to: "#videos",
     kind: "section" as const,
     img: "/image/home/camera.webp",
@@ -91,8 +94,7 @@ const PROPS = [
     h: 706,
     label: "Watch my films",
     motion: "dd-anim-tilt",
-    angle: 130,
-    size: "w-[15%]",
+    size: "w-[66%]",
   },
 ] as const;
 
@@ -117,34 +119,34 @@ const HomeHero = () => {
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
 
-  /** Один предмет. Три вложенных слоя, и у каждого своя работа:
-      внешний держит угол на орбите, средний крутится вместе со всей
-      каруселью, внутренний отыгрывает поворот назад — иначе предмет
-      ехал бы вверх ногами. Собственная анимация живёт ещё глубже. */
+  /** Один предмет: картинка, подпись и золотой плюс — одно нажатие.
+      Плашек под подписями больше нет, текст лежит прямо на сцене. */
   const Prop = ({ p }: { p: (typeof PROPS)[number] }) => {
     const inner = (
-      <span className="dd-prop-spin">
+      <>
         <span className={`dd-prop-art ${p.motion} ${p.size}`}>
           <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden className="w-full" />
         </span>
-        {/* Подпись видна всегда, а не только под курсором: про предмет
-            должно быть понятно сразу, без наведения. */}
-        <span className="dd-prop-label">{p.label}</span>
-      </span>
+        <span className="dd-prop-label">
+          <span className="dd-prop-plus" aria-hidden>+</span>
+          {p.label}
+        </span>
+      </>
     );
-    const cls = "dd-prop";
-    const style = { "--angle": `${p.angle}deg` } as CSSProperties;
 
     return p.kind === "section" ? (
-      <a href={p.to} onClick={toSection(p.to)} aria-label={p.label} className={cls} style={style}>
+      <a href={p.to} onClick={toSection(p.to)} aria-label={p.label} className="dd-prop">
         {inner}
       </a>
     ) : (
-      <Link to={p.to} aria-label={p.label} className={cls} style={style}>
+      <Link to={p.to} aria-label={p.label} className="dd-prop">
         {inner}
       </Link>
     );
   };
+
+  const left = PROPS.filter((p) => p.zone === "left");
+  const right = PROPS.filter((p) => p.zone === "right");
 
   return (
     <section className="dd-hero relative isolate overflow-hidden">
@@ -169,8 +171,8 @@ const HomeHero = () => {
         className="pointer-events-none absolute inset-x-0 top-0 w-full opacity-55"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-8">
-        <div className="grid items-center gap-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-8 pt-3 sm:px-8 sm:pb-16 sm:pt-6">
+        <div className="grid items-center gap-3 lg:grid-cols-[43fr_57fr] lg:gap-8">
           {/* ── Left: who she is, and the ways in ─────────────────────
               `contents` lets the two halves take their own places in the
               grid on a phone — name first, then the stage, then the ways
@@ -188,22 +190,32 @@ const HomeHero = () => {
               className="mx-auto w-[min(16rem,62vw)] lg:mx-0 lg:w-[21rem]"
             />
 
-            <motion.p {...rise(0.15)} className="dd-hero-kicker mt-4">
+            <motion.p {...rise(0.15)} className="dd-hero-kicker mt-3.5">
               Artist · Musician · Filmmaker
-            </motion.p>
-
-            <motion.p {...rise(0.22)} className="dd-hero-line">
-              Enter the world of <em>Things I Shouldn&apos;t Say</em>.
             </motion.p>
             </div>
 
-            <div className="order-3 lg:contents">
+            {/* Название сериала — самостоятельный заголовок, а не
+                строчка внутри фразы: ради него сюда и приходят. */}
+            <div className="order-2 lg:contents">
+            <motion.p {...rise(0.2)} className="dd-hero-eyebrow">
+              The original series
+            </motion.p>
+
+            <motion.p {...rise(0.24)} className="dd-hero-series">
+              Things I Shouldn&apos;t Say
+            </motion.p>
+
+            <motion.p {...rise(0.28)} className="dd-hero-line">
+              A dark academia mystery at Alderwick University.
+            </motion.p>
+            </div>
+
+            <div className="order-4 lg:contents">
             <motion.div
-              {...rise(0.3)}
-              className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:gap-4 sm:justify-center lg:justify-start"
+              {...rise(0.32)}
+              className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:gap-3 sm:justify-center lg:justify-start"
             >
-              {/* Люди приходят из соцсетей за новой главой — она и стоит
-                  первой кнопкой, а не музыка. */}
               {latest?.watchHref ? (
                 <a
                   href={latest.watchHref}
@@ -211,11 +223,11 @@ const HomeHero = () => {
                   rel="noopener noreferrer"
                   className="dd-btn dd-btn--gold"
                 >
-                  Watch latest episode
+                  Watch the latest episode
                 </a>
               ) : (
                 <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
-                  Watch latest episode
+                  Watch the latest episode
                 </Link>
               )}
               <a
@@ -228,14 +240,34 @@ const HomeHero = () => {
               </a>
             </motion.div>
 
-            <motion.p {...rise(0.45)} className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:justify-start">
-              <a href="#ai-guide" onClick={toSection("#ai-guide")} className="dd-hero-quiet">
-                Get the AI filmmaking guide →
-              </a>
-              <a href="#music" onClick={toSection("#music")} className="dd-hero-quiet">
-                Discover my music →
-              </a>
-            </motion.p>
+            {/* Третий товар — тише двух главных, но на виду. */}
+            <motion.a
+              {...rise(0.38)}
+              href={SERIES_LINKS.guide}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dd-hero-guide"
+            >
+              <span className="dd-hero-guide-eyebrow">For creators</span>
+              <span className="dd-hero-guide-title">AI Filmmaking Guide →</span>
+            </motion.a>
+            {/* На узком экране у портрета остаются двое; остальные
+                двери — рядом под кнопками, чтобы ни одна не пропала. */}
+            <div className="dd-props-row order-5">
+              {PROPS.filter((p) => !["quiz", "series"].includes(p.id)).map((p) =>
+                p.kind === "section" ? (
+                  <a key={p.id} href={p.to} onClick={toSection(p.to)} aria-label={p.label}>
+                    <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden />
+                    {p.label.split(" ").slice(-1)[0]}
+                  </a>
+                ) : (
+                  <Link key={p.id} to={p.to} aria-label={p.label}>
+                    <img src={p.img} width={p.w} height={p.h} alt="" aria-hidden />
+                    {p.label.split(" ").slice(-1)[0]}
+                  </Link>
+                )
+              )}
+            </div>
             </div>
           </div>
 
@@ -246,19 +278,30 @@ const HomeHero = () => {
             transition={{ duration: 1.1, delay: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="dd-stage order-2"
           >
-            {/* Her feet sit on the floor: the asset carries 12px of empty
-                pixels below the soles, so the bottom offset allows for it. */}
-            <img
-              src="/image/home/stance.webp"
-              width={900}
-              height={1435}
-              alt="Dasha Day on stage in a rhinestone dress, holding a microphone stand"
-              className="dd-stage-figure"
-            />
+            {/* Три полосы: слева предметы, посередине только она,
+                справа предметы. Середина ничем не занята, поэтому
+                наложений быть не может — геометрия, а не z-index. */}
+            <div className="dd-zone dd-zone--left">
+              {left.map((p) => (
+                <Prop key={p.id} p={p} />
+              ))}
+            </div>
 
-            {/* Кольцо вращается целиком — предметы обходят её по кругу. */}
-            <div className="dd-orbit" aria-hidden={false}>
-              {PROPS.map((p) => (
+            <div className="dd-zone dd-zone--centre">
+              <span aria-hidden className="dd-spotlight" />
+              {/* Подошвы: в файле под ними 12px пустоты, отступ снизу это
+                  учитывает, иначе она висит над полом. */}
+              <img
+                src="/image/home/stance.webp"
+                width={900}
+                height={1435}
+                alt="Dasha Day on stage in a rhinestone dress, holding a microphone stand"
+                className="dd-stage-figure"
+              />
+            </div>
+
+            <div className="dd-zone dd-zone--right">
+              {right.map((p) => (
                 <Prop key={p.id} p={p} />
               ))}
             </div>

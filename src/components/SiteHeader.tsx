@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { SITE_NAV_ITEMS } from "@/data/siteNav";
 import { cn } from "@/lib/utils";
 import { SERIES_LINKS } from "@/data/series";
@@ -154,6 +154,23 @@ function MobileNavMenu({
 
 export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  /* Выпадающее меню закрывается по Esc и по щелчку мимо: иначе оно
+     остаётся висеть, когда человек уже передумал. */
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMoreOpen(false);
+    const onDown = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(".dd-more")) setMoreOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+    };
+  }, [moreOpen]);
   const { goToSection } = useNavActions();
   const { scrollY } = useScroll();
   const tint = useTransform(scrollY, [0, 220], [0, 1]);
@@ -212,27 +229,77 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
             DashaDay
           </Link>
 
-          <nav className="hidden items-center gap-x-3 md:flex lg:gap-x-4 xl:gap-x-5" aria-label="Primary">
-            {SITE_NAV_ITEMS.map((item) =>
+          <nav className="dd-nav hidden md:flex" aria-label="Primary">
+            {SITE_NAV_ITEMS.filter((i) => !i.secondary).map((item) =>
               item.type === "section" ? (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => goToSection(item.href)}
-                  className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}
+                  className="dd-nav-item"
                 >
                   {item.label}
                 </button>
               ) : item.type === "external" ? (
-                <a key={item.label} href={item.href} className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}>
+                <a key={item.label} href={item.href} className="dd-nav-item">
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.label} to={item.href} className={cn(linkClass, glow, "uppercase", item.secondary && "hidden xl:inline-flex")}>
+                <Link key={item.label} to={item.href} className="dd-nav-item">
                   {item.label}
                 </Link>
               )
             )}
+
+            {/* Остальное — за «More», чтобы строка не переносилась и
+                шапка не росла вдвое. Ни одна страница не потеряна. */}
+            <div className="dd-more">
+              <button
+                type="button"
+                className="dd-nav-item dd-more-btn"
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                onClick={() => setMoreOpen((v) => !v)}
+              >
+                More
+                <ChevronDown className="dd-more-chev" strokeWidth={1.6} aria-hidden />
+              </button>
+
+              {moreOpen ? (
+                <div className="dd-more-menu" role="menu">
+                  {SITE_NAV_ITEMS.filter((i) => i.secondary).map((item) =>
+                    item.type === "section" ? (
+                      <button
+                        key={item.label}
+                        type="button"
+                        role="menuitem"
+                        className="dd-more-item"
+                        onClick={() => {
+                          setMoreOpen(false);
+                          goToSection(item.href);
+                        }}
+                      >
+                        {item.label}
+                      </button>
+                    ) : item.type === "external" ? (
+                      <a key={item.label} href={item.href} role="menuitem" className="dd-more-item">
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        to={item.href}
+                        role="menuitem"
+                        className="dd-more-item"
+                        onClick={() => setMoreOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                </div>
+              ) : null}
+            </div>
           </nav>
 
           {/* Главное коммерческое действие стоит снаружи и на телефоне
