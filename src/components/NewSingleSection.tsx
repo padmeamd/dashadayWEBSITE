@@ -132,7 +132,7 @@ const NewSingleSection = () => {
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
               <h3 className="font-sans text-[10.5px] uppercase tracking-[0.3em] text-gold/70">
-                The official video
+                {"label" in release.video ? release.video.label : "The official video"}
               </h3>
               <a
                 href={release.video.href}

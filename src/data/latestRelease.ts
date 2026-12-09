@@ -18,35 +18,36 @@ export type ReleasePlatform = {
 
 export const LATEST_RELEASE = {
   kind: "Single",
-  title: "FAMOUS",
+  title: "Love Again",
   artist: "DashaDay",
-  cover: "/image/albums/famous.webp",
+  cover: "/image/albums/love-again.webp",
   /** The artwork, described for anyone who cannot see it. */
   coverAlt:
-    "FAMOUS single cover — DashaDay on a red carpet in silver armoured couture, surrounded by photographers",
+    "Love Again single cover — DashaDay in a white shirt and burgundy leather gloves, against a dark backdrop",
   /** Kept short: this sits under a 3000px cover, not in a press release. */
   blurb:
-    "A red carpet, a wall of shutters, and the particular loneliness of being looked at. Out now.",
+    "Falling for someone after you promised yourself you were finished with all that. Out now.",
   platforms: [
-    { label: "Spotify", href: "https://open.spotify.com/album/7zFg1L8KTNEeCCqvNGqmpb", primary: true },
-    { label: "Apple Music", href: "https://music.apple.com/gb/album/famous-single/6825275124" },
-    { label: "YouTube", href: "https://www.youtube.com/watch?v=SadGMoMdgcQ&list=OLAK5uy_kr5t1O2cN1ux5cwTz4T4Xlzn239ZRARqM" },
-    { label: "Deezer", href: "https://www.deezer.com/en/album/1126980151" },
-    // Artist profile rather than the release itself — the direct album URL
-    // has not been supplied yet, so this one lands a step away from FAMOUS.
-    { label: "Amazon Music", href: "https://music.amazon.co.uk/artists/B08H51P4F6/dashaday" },
+    { label: "Spotify", href: "https://open.spotify.com/album/2I7r3bjog3gj3cv3uCCKgh", primary: true },
+    { label: "Apple Music", href: "https://music.apple.com/gb/album/love-again-single/6844675996" },
+    { label: "YouTube", href: "https://www.youtube.com/watch?v=XWPqNanepdo" },
+    // Deezer and Amazon are not listed: no Love Again URL has been supplied
+    // for either, and a guessed link is worse than a missing one.
   ] satisfies ReleasePlatform[],
   /** Out everywhere now. */
   moreComing: false,
   /**
-   * The official video. The poster is a real frame, letterboxed to 16:9 the
-   * same way the player will letterbox the 4:3 film, so nothing jumps when it
-   * starts.
+   * There is no music video for this one yet — the YouTube upload is the
+   * official audio, four minutes of the track over the sleeve. It is named
+   * as such rather than dressed up as a film, and the poster is the cover
+   * it actually shows.
    */
   video: {
-    title: "DashaDay - FAMOUS (Music Video)",
-    youtubeId: "LHyXb1C580A",
-    href: "https://youtu.be/LHyXb1C580A",
-    poster: "/image/albums/famous-video.webp",
+    /** Что это на самом деле — подпись под плеером берётся отсюда. */
+    label: "The official audio",
+    title: "DashaDay - Love Again (Official Audio)",
+    youtubeId: "XWPqNanepdo",
+    href: "https://youtu.be/XWPqNanepdo",
+    poster: "/image/albums/love-again.webp",
   },
 } as const;
