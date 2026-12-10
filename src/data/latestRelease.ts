@@ -37,17 +37,13 @@ export const LATEST_RELEASE = {
   /** Out everywhere now. */
   moreComing: false,
   /**
-   * There is no music video for this one yet — the YouTube upload is the
-   * official audio, four minutes of the track over the sleeve. It is named
-   * as such rather than dressed up as a film, and the poster is the cover
-   * it actually shows.
+   * The official video. The poster is the film's own frame at 1280x720,
+   * the same shape the player uses, so nothing jumps when it starts.
    */
   video: {
-    /** Что это на самом деле — подпись под плеером берётся отсюда. */
-    label: "The official audio",
-    title: "DashaDay - Love Again (Official Audio)",
-    youtubeId: "XWPqNanepdo",
-    href: "https://youtu.be/XWPqNanepdo",
-    poster: "/image/albums/love-again.webp",
+    title: "DashaDay - Love Again (Music Video)",
+    youtubeId: "6Mt_-8CoNuo",
+    href: "https://youtu.be/6Mt_-8CoNuo",
+    poster: "/image/albums/love-again-video.webp",
   },
 } as const;
