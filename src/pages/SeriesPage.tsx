@@ -14,7 +14,7 @@ import Chapters from "@/components/theatre/Chapters";
 import Overture19 from "@/components/theatre/Overture19";
 import SealedLetter from "@/components/theatre/SealedLetter";
 
-import { GUIDE, SERIES_UPDATES } from "@/data/series";
+import { COURSE, GUIDE, SERIES_UPDATES } from "@/data/series";
 import "@/styles/alderwick.css";
 import "@/styles/theatre.css";
 
@@ -170,6 +170,26 @@ const SeriesPage = () => (
           style={{ borderColor: "var(--tf-gold-faint)" }}
         >
           {GUIDE.cta.label}
+          <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden />
+        </a>
+
+        {/* Курс упоминается одной фразой и уводит на главную: страница
+            про сериал, и разворачивать здесь его состав значило бы
+            подменить ей тему. */}
+        <p className="mt-10 text-sm leading-relaxed" style={{ color: "var(--tf-ivory-soft)" }}>
+          The same workflow behind these episodes — coherent characters, locations that hold
+          together, scenes that carry a story — is taught step by step in{" "}
+          <span className="tf-display italic">{COURSE.title}</span>.
+        </p>
+        {/* Обычная ссылка, а не Link: обработчика якоря в роутере нет, и
+            переход через него привёл бы на верх главной вместо секции.
+            В шапке сайта этот случай решён так же — полной перезагрузкой. */}
+        <a
+          href="/#ai-course"
+          className="tf-label mt-4 inline-flex items-center gap-2 border-b pb-1 text-[0.72rem]"
+          style={{ borderColor: "var(--tf-gold-faint)" }}
+        >
+          Learn how to create your own AI videos
           <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden />
         </a>
       </motion.div>

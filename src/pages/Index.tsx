@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import FilmGrain from "@/components/FilmGrain";
 import LightLeaksOverlay from "@/components/LightLeaksOverlay";
 import HomeHero from "@/components/HomeHero";
@@ -5,6 +6,7 @@ import FeaturedSeries from "@/components/FeaturedSeries";
 import WhereToWatchSection from "@/components/WhereToWatchSection";
 import MembershipSection from "@/components/MembershipSection";
 import GuideSection from "@/components/GuideSection";
+import CourseSection from "@/components/CourseSection";
 import HeroRoomIndex from "@/components/HeroRoomIndex";
 import NewSingleSection from "@/components/NewSingleSection";
 import NewEpisodePopup from "@/components/series/NewEpisodePopup";
@@ -30,6 +32,19 @@ const SectionBlend = ({ from = "night", to = "night" }: { from?: string; to?: st
 );
 
 const Index = () => {
+  /* Переход на /#ai-course с другой страницы — полная загрузка, и браузер
+     пытается прокрутить к якорю раньше, чем React отрисует секцию: она ещё
+     не существует, и человек остаётся наверху. Прокручиваем сами, когда
+     разметка уже на месте. */
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    const id = window.requestAnimationFrame(() => {
+      document.querySelector(hash)?.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
   return (
     <main className="bg-night min-h-screen overflow-x-hidden">
       <SeriesStructuredData />
@@ -44,6 +59,7 @@ const Index = () => {
       <WhereToWatchSection />
       <MembershipSection />
       <GuideSection />
+      <CourseSection />
       <HeroRoomIndex />
 
       {/* What she has made, newest first ───────────────────────────── */}

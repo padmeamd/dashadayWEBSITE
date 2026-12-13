@@ -9,6 +9,7 @@ export type SiteNavItem =
 export const SITE_NAV_ITEMS: SiteNavItem[] = [
   { label: "The Series", href: SERIES_ROUTE, type: "route" },
   { label: "AI Guide", href: "#ai-guide", type: "section" },
+  { label: "Course", href: "#ai-course", type: "section" },
   { label: "Music", href: "#music", type: "section" },
   { label: "Videos", href: "#videos", type: "section" },
   { label: "Media Kit", href: "/media-kit/", type: "external" },

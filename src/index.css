@@ -1718,3 +1718,261 @@
   color: rgba(242, 233, 220, 0.66);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
 }
+
+/* ── Курс ────────────────────────────────────────────────────────────────
+   Целиком на странице, без всплывающих окон: покупатель должен понять, чему
+   учат, что внутри и чем отличаются два варианта, не уходя никуда.
+
+   Цены здесь намеренно не набраны. Их задают две страницы Buy Me a Coffee,
+   они разные у вариантов, и любое число, записанное тут, устареет при первом
+   же изменении.
+
+   Свойство display в этих правилах встречается только у элементов, у которых
+   нет служебных классов Tailwind: этот файл подключается после них и молча
+   перебил бы адаптивные варианты. */
+
+.dd-course {
+  padding: clamp(3rem, 7vw, 5.5rem) 1.25rem;
+  background: hsl(var(--night));
+  border-bottom: 1px solid rgba(201, 162, 39, 0.14);
+}
+
+.dd-course-inner {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.dd-course-head { max-width: 46rem; }
+
+.dd-course-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.dd-course-headline {
+  margin-top: 0.6rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 4.6vw, 2.5rem);
+  line-height: 1.12;
+  color: #f2e9dc;
+}
+
+.dd-course-standfirst {
+  margin-top: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(242, 233, 220, 0.78);
+}
+
+.dd-course-name {
+  margin-top: 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(201, 162, 39, 0.9);
+}
+
+.dd-course-art {
+  overflow: hidden;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  border: 1px solid rgba(201, 162, 39, 0.26);
+  border-radius: 3px;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.dd-course-summary {
+  max-width: 46rem;
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: rgba(242, 233, 220, 0.78);
+}
+
+.dd-course-cols {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+}
+
+@media (min-width: 820px) {
+  .dd-course-cols { grid-template-columns: 1fr 1fr; }
+}
+
+.dd-course-subhead {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(201, 162, 39, 0.85);
+}
+
+.dd-course-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.dd-course-list li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: rgba(242, 233, 220, 0.8);
+}
+
+.dd-course-tick {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.18rem;
+  color: rgba(201, 162, 39, 0.9);
+  flex: none;
+}
+
+.dd-course-audience {
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 1.9rem);
+  border: 1px solid rgba(201, 162, 39, 0.18);
+  border-radius: 3px;
+  background: rgba(20, 15, 36, 0.4);
+}
+
+.dd-course-audience-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+@media (min-width: 820px) {
+  .dd-course-audience-list { grid-template-columns: 1fr 1fr; gap: 0.55rem 2rem; }
+}
+
+.dd-course-audience-list li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: rgba(242, 233, 220, 0.8);
+}
+
+.dd-course-audience-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 0.3rem;
+  height: 1px;
+  background: rgba(201, 162, 39, 0.75);
+}
+
+.dd-course-note {
+  margin-top: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.55);
+}
+
+.dd-course-options {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+@media (min-width: 820px) {
+  .dd-course-options { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.dd-course-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid rgba(242, 233, 220, 0.16);
+  border-radius: 3px;
+  background: rgba(16, 12, 30, 0.55);
+}
+
+/* Вариант со звонком выделен рамкой и фоном, а не значком «популярное»:
+   про популярность мы ничего не знаем, а разница между вариантами реальна. */
+.dd-course-card--featured {
+  border-color: rgba(201, 162, 39, 0.42);
+  background: rgba(28, 20, 48, 0.62);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+
+.dd-course-kicker {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(242, 233, 220, 0.5);
+}
+
+.dd-course-card--featured .dd-course-kicker { color: rgba(201, 162, 39, 0.85); }
+
+.dd-course-card-name {
+  margin-top: 0.5rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  line-height: 1.2;
+  color: #f2e9dc;
+}
+
+.dd-course-card-blurb {
+  margin-top: 0.7rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: rgba(242, 233, 220, 0.78);
+}
+
+.dd-course-extras {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dd-course-extras li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: rgba(242, 233, 220, 0.74);
+}
+
+.dd-course-cta {
+  margin-top: auto;
+  gap: 0.5rem;
+  /* Подписи длинные, а у .dd-btn стоит nowrap — на узком экране строка
+     вылезала бы за карточку. */
+  white-space: normal;
+  padding-block: 0.7rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .dd-course-cta { width: 100%; }
+}
+
+.dd-course-extras + .dd-course-cta,
+.dd-course-card-blurb + .dd-course-cta { margin-top: 1.5rem; }
+
+.dd-course-fineprint {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(242, 233, 220, 0.5);
+}
+
+.dd-course-access {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: rgba(242, 233, 220, 0.45);
+}

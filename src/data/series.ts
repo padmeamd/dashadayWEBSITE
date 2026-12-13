@@ -43,6 +43,10 @@ export const SERIES_LINKS = {
   membership: "https://buymeacoffee.com/daydmedia",
   /** AI filmmaking guide. */
   guide: "https://buymeacoffee.com/daydmedia/e/583487",
+  /** The course, on its own. */
+  course: "https://buymeacoffee.com/daydmedia/e/609825",
+  /** The same course with one private feedback call. */
+  courseWithCall: "https://buymeacoffee.com/daydmedia/e/609828",
   /** Pulled from the site-wide socials so they never drift apart. */
   instagram: SOCIAL_LINKS.find((l) => l.label === "Instagram")?.href ?? "",
   youtube: SOCIAL_LINKS.find((l) => l.label === "YouTube")?.href ?? "",
@@ -469,6 +473,97 @@ export const FOLLOW = {
 } as const;
 
 /* ── AI filmmaking guide ──────────────────────────────────────────────────── */
+
+/**
+ * THE COURSE.
+ *
+ * Longer than the guide and sold two ways, so the copy lives here rather
+ * than inside the component: the section renders whatever this says, and a
+ * change to the lesson list is a change to one array.
+ *
+ * No prices. The two Buy Me a Coffee pages set them, they differ by option,
+ * and a number written here would be wrong the first time either moves.
+ * Nothing here promises a result either — the lessons are described, the
+ * outcomes are not.
+ */
+export const COURSE = {
+  eyebrow: "The course",
+  title: "AI Video Without the Slop: Direct Your Own Cinematic Scene",
+  headline: "Make cinematic AI videos with a workflow you can actually repeat.",
+  standfirst:
+    "Build your idea, prepare your references, direct your scene and refine the result — step by step.",
+  summary:
+    "A practical, beginner-friendly course on planning, generating and refining cinematic AI scenes. It teaches creative direction and a repeatable workflow, not a pile of prompts to copy — using real examples from my own process and from Things I Shouldn't Say.",
+
+  teaches: [
+    "Develop an initial idea into a scene or short-video concept",
+    "Know what to prepare before you generate a single image",
+    "Build character references and hold visual consistency",
+    "Build location references and keep a setting coherent",
+    "Write a Show Bible, and understand what belongs in one",
+    "Write and organise prompts for image and video generation",
+    "Compare AI models and platforms, and pick tools per task",
+    "Review a generation, find what is wrong, and refine it",
+    "Combine generated clips into a finished video workflow",
+  ],
+
+  includes: [
+    "A welcome video on how to use the materials",
+    "The main theory lesson — about 1 hour 10 minutes, with real examples",
+    "A bonus practical lesson: a fantasy video made from scratch",
+    "A Show Bible example",
+    "A designed step-by-step workbook",
+    "Prompt examples for characters, locations and scenes",
+    "Practical instructions to work alongside the lessons",
+    "A guide to AI video platforms, prices and creator referral programmes",
+  ],
+
+  audience: [
+    "Beginners who want a clear way into cinematic AI video",
+    "Creators who have tried the tools and want more control and consistency",
+    "Filmmakers and social media creators making short scenes, reels or story-led work",
+    "Anyone building recurring characters and a visual world from one first idea",
+  ],
+  audienceNote: "No previous filmmaking experience is needed.",
+
+  options: [
+    {
+      id: "self-paced",
+      kicker: "Option one",
+      name: "Self-Paced Course",
+      blurb:
+        "The complete course and every material, to work through independently at your own pace.",
+      extras: [] as string[],
+      cta: { label: "Get the Self-Paced Course", href: SERIES_LINKS.course },
+      featured: false,
+    },
+    {
+      id: "with-call",
+      kicker: "Option two",
+      name: "Course + 1:1 Feedback Call",
+      blurb:
+        "Everything in the Self-Paced Course, plus one private 45-minute online feedback call.",
+      extras: [
+        "Bring one project, assignment or work in progress",
+        "We talk through what is working, what to improve, and the next practical step",
+        "Feedback can cover the concept, references, prompts, continuity, model choice or results",
+        "I email you within two business days to arrange it — have your time zone and a few dates ready, and send the project before we meet",
+      ],
+      cta: { label: "Get the Course + 1:1 Feedback", href: SERIES_LINKS.courseWithCall },
+      featured: true,
+    },
+  ],
+
+  callNote:
+    "The call is feedback and guidance on one project. It does not include editing or producing the video for you.",
+  accessNote:
+    "Access to third-party AI platforms, subscriptions and generation credits is not included.",
+
+  art: {
+    src: "/image/series/ai-course-cover.webp",
+    alt: "Title card of the course: AI Video Without the Slop, a first image-to-video walkthrough",
+  },
+} as const;
 
 export const GUIDE = {
   heading: "Behind the Magic",
