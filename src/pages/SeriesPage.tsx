@@ -7,6 +7,7 @@ import Societies from "@/components/alderwick/Societies";
 
 import Overture from "@/components/theatre/Overture";
 import SeriesActions from "@/components/theatre/SeriesActions";
+import LatestPart from "@/components/theatre/LatestPart";
 import MobileTheatre from "@/components/theatre/MobileTheatre";
 import WhereToWatch from "@/components/theatre/WhereToWatch";
 import AlderwickAct from "@/components/theatre/AlderwickAct";
@@ -47,6 +48,9 @@ const SeriesPage = () => (
   <main className="theatre alderwick relative min-h-screen">
     <Seo />
 
+    {/* Что вышло сейчас — выше всего остального, включая театр:
+        именно за этим сюда и приходят из соцсетей. */}
+    <LatestPart />
     <MobileTheatre />
     <Overture />
     <SeriesActions />

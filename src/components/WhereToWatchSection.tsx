@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { KeyRound } from "lucide-react";
 
-import { MEMBERSHIP, WHERE_TO_WATCH } from "@/data/series";
+import { MEMBERSHIP, RELEASE_RHYTHM, WHERE_TO_WATCH } from "@/data/series";
 
 /**
  * WHERE TO WATCH.
@@ -36,7 +36,13 @@ const WhereToWatchSection = () => {
         </motion.h2>
 
         <motion.p {...appear(0.1)} className="dd-watch-intro">
-          {WHERE_TO_WATCH.intro}
+          {WHERE_TO_WATCH.intro} {WHERE_TO_WATCH.clipsNote}
+        </motion.p>
+
+        {/* Ритм выхода — из тех же данных, что и страница сериала. */}
+        <motion.p {...appear(0.12)} className="dd-watch-rhythm">
+          {RELEASE_RHYTHM.heading} ·{" "}
+          {RELEASE_RHYTHM.parts.map((part) => `${part.part} ${part.day}`).join(" · ")}
         </motion.p>
 
         <div className="dd-watch-grid">

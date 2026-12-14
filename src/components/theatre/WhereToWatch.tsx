@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { STAGE } from "@/data/theatre";
-import { MEMBERSHIP, GUIDE, SERIES_LINKS } from "@/data/series";
+import {
+  MEMBERSHIP,
+  GUIDE,
+  RELEASE_RHYTHM,
+  SERIES_LINKS,
+  WHERE_TO_WATCH,
+} from "@/data/series";
 import { SOCIAL_LINKS } from "@/config/site";
 
 /**
@@ -63,6 +69,7 @@ const WAYS = [
 
 const SOCIALS = [
   { label: "Instagram", handle: "@heydashaday", href: social("Instagram") },
+  { label: "Instagram", handle: "@heydaydmedia", href: SERIES_LINKS.instagramSeries },
   { label: "TikTok", handle: "@dashadaymusic", href: social("TikTok") },
   { label: "YouTube", handle: "DashaDay", href: social("YouTube") },
   { label: "Spotify", handle: "DashaDay", href: social("Spotify") },
@@ -204,6 +211,20 @@ const WhereToWatch = () => {
                 style={{ color: "var(--tf-ivory-soft)" }}
               >
                 Choose how you’d like to enter the story.
+              </p>
+
+              {/* Какая площадка что держит — сказано до карточек, иначе три
+                  кнопки выглядят тремя одинаковыми дверями. */}
+              <p
+                className="mx-auto mt-4 max-w-2xl text-[0.9rem] leading-[1.7] lg:mx-0"
+                style={{ color: "var(--tf-ivory-soft)" }}
+              >
+                {WHERE_TO_WATCH.intro} {WHERE_TO_WATCH.clipsNote}
+              </p>
+
+              <p className="tf-label mt-4 text-[0.72rem]">
+                {RELEASE_RHYTHM.heading} ·{" "}
+                {RELEASE_RHYTHM.parts.map((part) => `${part.part} ${part.day}`).join(" · ")}
               </p>
             </header>
 

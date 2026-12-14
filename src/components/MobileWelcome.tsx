@@ -204,12 +204,11 @@ const MobileWelcome = () => {
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -8 } };
 
-  /* Named where it has a name, spelled out where it does not. */
-  const episodeLabel = latestEpisode
-    ? latestEpisode.title.startsWith("Episode ")
-      ? `Chapter ${ORDINAL[Number(latestEpisode.episodeNumber)] ?? latestEpisode.episodeNumber}`
-      : latestEpisode.title
-    : "Things I Shouldn't Say";
+  /* Названием части, а не «главой шестой»: глава выходит кусками, и
+     пришедшему интересно, какой именно вышел. Прежняя строка сводила
+     «Episode 6, Part 3 — The Missing Girl» к «Chapter Six» и теряла
+     единственное, за чем сюда нажимают. */
+  const episodeLabel = latestEpisode?.title ?? "Things I Shouldn't Say";
 
   /* Две двери, в которые идут, и три ссылки, которые просто должны быть
      под рукой. Раньше все пятеро были одинаковыми карточками, и главное
@@ -331,7 +330,8 @@ const MobileWelcome = () => {
     },
     {
       key: "page",
-      label: "All five chapters",
+      /* Без числа: счёт глав растёт, а подпись оставалась на пяти. */
+      label: "Every chapter",
       hint: "The series page, and where to watch each",
       onClick: () => {
         close();

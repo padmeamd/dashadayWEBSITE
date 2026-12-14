@@ -3,11 +3,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Lock } from "lucide-react";
 
 import {
-  EPISODES,
   MEMBERSHIP,
+  RELEASE_RHYTHM,
   SERIES_BLURB,
   SERIES_LINKS,
   SERIES_ROUTE,
+  WHERE_TO_WATCH,
   getLatestPublicRelease,
 } from "@/data/series";
 
@@ -23,12 +24,6 @@ import {
  * The episode is read from EPISODES, so a new chapter moves this section
  * on its own.
  */
-
-/** Какие главы уже можно смотреть бесплатно — по данным, не руками. */
-const freeCount = EPISODES.filter((e) => e.status === "streaming").length;
-
-/** Есть ли глава, доступная пока только участникам. */
-const earlyAccess = EPISODES.find((e) => e.status === "early-access");
 
 const FeaturedSeries = () => {
   const reduced = useReducedMotion();
@@ -89,56 +84,50 @@ const FeaturedSeries = () => {
             </motion.div>
           ) : null}
 
+          {/* Обе двери ведут на страницу сериала, а не на канал: там и
+              последняя часть, и расписание, и то, где лежит остальное.
+              Кнопка, уводившая прямо в Telegram, бросала человека в ленту
+              канала, не объяснив ни порядка, ни того, что он там увидит. */}
           <motion.div {...appear(0.25)} className="dd-feature-actions">
-            {latest?.watchHref ? (
-              <a
-                href={latest.watchHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dd-btn dd-btn--gold"
-              >
-                Watch now
-              </a>
-            ) : (
-              <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
-                Watch now
-              </Link>
-            )}
+            <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
+              Watch the latest part
+            </Link>
             <Link to={SERIES_ROUTE} className="dd-btn">
-              View all episodes
+              Explore the series
             </Link>
           </motion.div>
 
+          {/* Считать «главы со статусом streaming» было нельзя: шестая
+              выходит частями, и счётчик обещал целую главу там, где её
+              ещё нет. Теперь здесь то же, что и на странице сериала —
+              по площадкам, а не по числу. */}
           <motion.p {...appear(0.3)} className="dd-feature-free">
-            {freeCount === 1
-              ? "One chapter is free to watch in full."
-              : `${freeCount} chapters are free to watch in full.`}
+            {WHERE_TO_WATCH.intro}
           </motion.p>
 
-          {/* Приглашение к членству — по делу, рядом с той главой, что
-              пока закрыта, а не общим баннером. */}
-          {earlyAccess ? (
-            <motion.aside {...appear(0.35)} className="dd-feature-member">
-              <Lock className="dd-feature-lock" strokeWidth={1.4} aria-hidden />
-              <span>
-                <span className="dd-feature-member-line">
-                  The story continues behind the curtain.
-                </span>
-                <span className="dd-feature-member-note">
-                  Members watch {earlyAccess.title ?? `Episode ${earlyAccess.number}`} first
-                  — {MEMBERSHIP.price} {MEMBERSHIP.priceInterval}.
-                </span>
+          {/* Приглашение к членству стояло на том, что какая-то глава
+              закрыта. Закрытых глав больше нет — вперёд идут части, и
+              ранний доступ теперь к ним. */}
+          <motion.aside {...appear(0.35)} className="dd-feature-member">
+            <Lock className="dd-feature-lock" strokeWidth={1.4} aria-hidden />
+            <span>
+              <span className="dd-feature-member-line">
+                {RELEASE_RHYTHM.heading}.
               </span>
-              <a
-                href={SERIES_LINKS.membership}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="dd-feature-member-cta"
-              >
-                Join
-              </a>
-            </motion.aside>
-          ) : null}
+              <span className="dd-feature-member-note">
+                {RELEASE_RHYTHM.membersNote} {MEMBERSHIP.price}{" "}
+                {MEMBERSHIP.priceInterval}.
+              </span>
+            </span>
+            <a
+              href={SERIES_LINKS.membership}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dd-feature-member-cta"
+            >
+              Join
+            </a>
+          </motion.aside>
         </div>
       </div>
     </section>

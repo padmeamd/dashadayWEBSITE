@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import {
   EPISODE_POPUP,
   SERIES_ANCHOR_ID,
+  SERIES_LINKS,
   SERIES_STILLS,
   getLatestPublicRelease,
   type PublicRelease,
@@ -294,7 +295,11 @@ const NewEpisodePopup = () => {
               onClick={close}
               className="mt-6 flex min-h-12 w-full items-center justify-center border border-gold/70 bg-gold/[0.14] px-6 text-center font-sans text-[11px] uppercase tracking-[0.24em] text-gold shadow-[0_0_36px_-18px_hsl(var(--gold)/0.7)] transition-colors duration-500 hover:border-gold hover:bg-gold/25 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--charcoal))] sm:text-[12px]"
             >
-              {EPISODE_POPUP.primaryCta.label}
+              {/* Куда ведёт, то и написано: часть лежит в Telegram, и
+                  «Watch the New Episode» обещало плеер, а открывало канал. */}
+              {release.watchHref === SERIES_LINKS.telegram
+                ? "Watch on Telegram"
+                : EPISODE_POPUP.primaryCta.label}
             </a>
 
             <a

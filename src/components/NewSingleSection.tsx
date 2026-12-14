@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Play } from "lucide-react";
 
@@ -184,6 +185,18 @@ const NewSingleSection = () => {
             </li>
           ))}
         </motion.ul>
+
+        {/* Своя страница со всеми площадками есть только у альбома —
+            у сингла её нет, и подпись говорит ровно это, а не «все
+            ссылки на Love Again». */}
+        <motion.p {...rise(0.33)} className="mt-6">
+          <Link
+            to="/listen"
+            className="tap tap-pad inline-flex items-center gap-1.5 font-sans text-[11px] uppercase tracking-[0.22em] text-ivory/45 no-underline transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            Every platform for the album →
+          </Link>
+        </motion.p>
 
         {release.moreComing && (
           <motion.p {...rise(0.34)} className="mt-6 font-sans text-xs tracking-[0.14em] text-ivory/35">

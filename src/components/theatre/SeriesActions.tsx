@@ -15,6 +15,9 @@ const SeriesActions = () => {
   const latest = getLatestPublicRelease();
   const first = EPISODES.find((e) => e.status === "streaming");
   const firstHref = first?.schedule.find((m) => m.watchHref)?.watchHref;
+  /* Последняя часть лежит в Telegram, прямой ссылки на неё нет. Кнопка
+     должна сказать это сама, иначе переход выглядит подменой. */
+  const latestOnTelegram = latest?.watchHref === SERIES_LINKS.telegram;
 
   return (
     <nav className="tf-actions" aria-label="Ways to watch">
@@ -25,13 +28,13 @@ const SeriesActions = () => {
           rel="noopener noreferrer"
           className="tf-action tf-action--primary"
         >
-          Watch latest episode
+          {latestOnTelegram ? "Watch latest part on Telegram" : "Watch latest episode"}
         </a>
       ) : null}
 
       {firstHref ? (
         <a href={firstHref} target="_blank" rel="noopener noreferrer" className="tf-action">
-          Start from Episode 1
+          Start from Episode 1 on YouTube
         </a>
       ) : null}
 

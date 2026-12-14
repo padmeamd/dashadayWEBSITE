@@ -50,6 +50,8 @@ export const SERIES_LINKS = {
   /** Pulled from the site-wide socials so they never drift apart. */
   instagram: SOCIAL_LINKS.find((l) => l.label === "Instagram")?.href ?? "",
   youtube: SOCIAL_LINKS.find((l) => l.label === "YouTube")?.href ?? "",
+  /** The series' own Instagram — clips and stills, separate from hers. */
+  instagramSeries: "https://www.instagram.com/heydaydmedia/",
 } as const;
 
 export type SeriesCta = {
@@ -271,59 +273,66 @@ export const EPISODES: Episode[] = [
     number: "03",
     status: "streaming",
     statusLabel: "Now on Telegram",
-    // Out on the channel, but not on YouTube: there it has a trailer and
-    // nothing more. No milestone, because no date for it was given to me and
-    // a guessed date on a public page is worse than an absent one — which
-    // also keeps it out of the structured data until a real date arrives.
-    availability: "On Telegram, in full · free on YouTube from 19 November",
+    // Out on the channel, and only there: YouTube carries the first two
+    // episodes and nothing further. An earlier version of this entry
+    // announced a YouTube release for 19 November that never happened — the
+    // milestone is gone rather than re-dated, because no date was given to
+    // me and a guessed date on a public page is worse than an absent one.
+    availability: "Full episode · in English · free on Telegram",
     still: preview("03", "A student in a scarf looks past Dasha in a stone courtyard"),
-    schedule: [
-      {
-        date: "2026-11-19",
-        label: "19 November 2026",
-        note: "Free on YouTube — full episode, in English",
-        // Dated ahead, which is safe: both the popup and the structured data
-        // skip an isPublic milestone until its day arrives. On the 19th it
-        // starts promoting itself with no edit needed.
-        isPublic: true,
-        // The video does not exist yet, so this points at the channel. Swap
-        // it for the watch URL once the episode is up, or the popup will send
-        // people to a channel page instead of the episode.
-        watchHref: SERIES_LINKS.youtube,
-      },
-    ],
+    schedule: [],
     cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
   },
   {
     id: "ep-04",
     number: "04",
-    status: "early-access",
-    statusLabel: "For Members",
-    availability: "For members, on Telegram",
+    status: "streaming",
+    statusLabel: "Now on Telegram",
+    // Members saw it first, on 5 November. It has since been released
+    // publicly, so the row no longer says "For Members" — Episode 06 is the
+    // one members are ahead on now. The premiere stays in the schedule
+    // without `isPublic`, which is what keeps a members-only date out of the
+    // popup and the structured data.
+    availability: "Full episode · in English · free on Telegram",
     still: preview("04", "Close on a gold filigree masquerade mask set with stones"),
     schedule: [
       {
         date: "2026-11-05",
         label: "5 November 2026",
-        // No `isPublic`: members paid to see this first, and the popup and the
-        // structured data both read that flag. Without it neither can advertise
-        // an episode the public cannot watch.
         note: "Members premiere",
       },
     ],
-    cta: { label: "Watch Early", href: SERIES_LINKS.membership },
+    cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
   },
   {
     id: "ep-05",
     number: "05",
-    status: "upcoming",
-    statusLabel: "Coming Soon",
-    // Not out anywhere yet. It carries a preview because she asked for one and
-    // the sneak peek is already public on her channel; it carries no date,
-    // because none has been announced.
+    status: "streaming",
+    statusLabel: "Now on Telegram",
+    // Out publicly on the channel. It carries no date because none was given
+    // to me, and an invented one on a public page is worse than none.
+    availability: "Full episode · in English · free on Telegram",
     still: preview("05", "Two characters face one another by candlelight in evening dress"),
     schedule: [],
-    cta: { label: "Watch Early", href: SERIES_LINKS.membership },
+    cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
+  },
+  {
+    id: "ep-06",
+    number: "06",
+    status: "streaming",
+    statusLabel: "Airing Now",
+    // The chapter running at the moment. It arrives in parts rather than all
+    // at once — Part One on a Monday, Part Two on the Thursday — and Part
+    // Three, "The Missing Girl", is the newest piece out. Members are a week
+    // ahead of each part.
+    availability: "Releasing in parts · in English · on Telegram",
+    // No frame of its own yet: `preview("06")` would ask for an
+    // episode-06.jpg that does not exist and the card would show a broken
+    // picture. Until she sends a still, the card borrows an existing frame
+    // from the series rather than inventing one.
+    still: SERIES_STILLS.encounter,
+    schedule: [],
+    cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
   },
   /**
    * Add future chapters here, e.g.:
@@ -346,7 +355,7 @@ export const EPISODES: Episode[] = [
 
 export const SCHEDULE = {
   heading: "The Chapters",
-  subheading: "New episodes every Thursday. Members watch first.",
+  subheading: "New parts every week — Monday and Thursday. Members watch first.",
 } as const;
 
 /* ── Membership ───────────────────────────────────────────────────────────── */
@@ -396,6 +405,24 @@ export type WatchOption = {
   featured?: boolean;
 };
 
+/**
+ * THE RHYTHM OF RELEASE.
+ *
+ * The chapters no longer arrive whole: each one comes in parts, on fixed
+ * days, and members are ahead of the public on every one of them. This is the
+ * single place that says so, because it is said on the homepage and again on
+ * the series page and the two must never drift apart.
+ */
+export const RELEASE_RHYTHM = {
+  heading: "New parts every week",
+  /* Дни фиксированные — их называет она, не календарь. */
+  parts: [
+    { part: "Part 1", day: "Monday" },
+    { part: "Part 2", day: "Thursday" },
+  ],
+  membersNote: "Members get early access to new episodes.",
+} as const;
+
 export const WHERE_TO_WATCH = {
   heading: "Where to watch",
   lead: "The story has only just begun.",
@@ -436,6 +463,10 @@ export const WHERE_TO_WATCH = {
     },
   ] as WatchOption[],
   /* Приватную ссылку не печатаем: доступ приходит с чеком. */
+  /** Остальные площадки — одной фразой, чтобы обе страницы сказали одно. */
+  clipsNote:
+    "Short clips go up on Instagram, and members see each new part before " +
+    "it is released publicly.",
   memberNote: "Already a member? Your access arrives with your Buy Me a Coffee receipt.",
 } as const;
 
@@ -654,7 +685,52 @@ export function ukToday(now = new Date()): string {
  * nothing has been released yet. Members-only premieres are never returned, so
  * the popup cannot advertise something the public cannot watch.
  */
+/**
+ * THE PART THAT IS OUT NOW.
+ *
+ * `getLatestPublicRelease` walks the schedule and finds the newest dated
+ * public milestone. That works while chapters arrive whole and dated; it
+ * cannot describe Episode 06, which arrives in parts whose dates were never
+ * given to me. So the current part is named here, by hand, and the function
+ * below prefers it.
+ *
+ * `date` is not a release date and is never shown to anyone: it is the
+ * ordering key and the popup's dismissal key, nothing more. The href is the
+ * Telegram channel, not a direct link to the part, because no direct link to
+ * it exists in this project — and a fabricated one would send viewers
+ * nowhere. Every button carrying it therefore says Telegram out loud.
+ *
+ * When the next part lands, change `title` and `date` here and the hero, the
+ * popup, the homepage panel and the series page all follow.
+ */
+export const LATEST_PART = {
+  episodeNumber: "06",
+  /** Как её называют вслух: «Эпизод 6, часть 3 — Пропавшая девушка». */
+  episode: "Episode 6",
+  part: "Part 3",
+  partTitle: "The Missing Girl",
+  /** Ordering/dismissal key only — see above. Not a release date. */
+  date: "2026-12-14",
+  watchHref: SERIES_LINKS.telegram,
+  /** Said on every button that leads there, so no one is surprised. */
+  watchLabel: "Watch on Telegram",
+  availability: "Part 3 of Episode 6 · in English · on Telegram",
+} as const;
+
 export function getLatestPublicRelease(now = new Date()): PublicRelease | null {
+  /* Названная вручную часть идёт первой: расписание не знает ни её даты,
+     ни того, что глава выходит кусками. */
+  if (LATEST_PART) {
+    return {
+      id: `ep-${LATEST_PART.episodeNumber}@${LATEST_PART.date}`,
+      date: LATEST_PART.date,
+      episodeNumber: LATEST_PART.episodeNumber,
+      title: `${LATEST_PART.episode}, ${LATEST_PART.part} — ${LATEST_PART.partTitle}`,
+      watchHref: LATEST_PART.watchHref,
+      availability: LATEST_PART.availability,
+    };
+  }
+
   const today = ukToday(now);
   let latest: PublicRelease | null = null;
 

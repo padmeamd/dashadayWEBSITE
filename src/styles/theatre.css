@@ -813,3 +813,134 @@
   .tf-actions { gap: 0.5rem; }
   .tf-action { flex: 1 1 100%; }
 }
+
+/* ── Что вышло сейчас: самый верх страницы сериала ───────────────────────
+   Телефон держит это в одном экране: надпись, название части и кнопка —
+   без прокрутки. Расписание и платформы идут следом, уже мельче. */
+
+.tf-latest {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--tf-gold-faint, rgba(183, 150, 92, 0.25));
+}
+
+.tf-latest-inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem) 1.25rem clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.tf-latest-eyebrow { color: var(--tf-gold-bright, #cdab6e); }
+
+.tf-latest-title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.5rem, 6vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Название части — своей строкой и курсивом: оно и есть крючок. */
+.tf-latest-name {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--tf-ivory-soft, rgba(233, 221, 198, 0.82));
+}
+
+.tf-latest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+
+.tf-latest-cta { gap: 0.5rem; }
+
+@media (max-width: 520px) {
+  /* Во всю ширину и в столбик: на 375px две кнопки в ряд дают по 160px,
+     и подпись в них не умещается. */
+  .tf-latest-cta { flex: 1 1 100%; }
+}
+
+.tf-latest-note {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--tf-ivory-faint, rgba(233, 221, 198, 0.55));
+}
+
+.tf-latest-rhythm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--tf-gold-faint, rgba(183, 150, 92, 0.25));
+}
+
+.tf-latest-rhythm dt {
+  flex: 1 1 100%;
+  color: var(--tf-gold-bright, #cdab6e);
+}
+
+.tf-latest-rhythm dd {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.tf-latest-part {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tf-ivory, #e9ddc6);
+}
+
+.tf-latest-day {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--tf-gold-bright, #cdab6e);
+}
+
+.tf-latest-members {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--tf-ivory-soft, rgba(233, 221, 198, 0.82));
+}
+
+.tf-latest-link {
+  border-bottom: 1px solid var(--tf-gold-faint, rgba(183, 150, 92, 0.45));
+  color: var(--tf-gold-bright, #cdab6e);
+  white-space: nowrap;
+}
+
+.tf-latest-where {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--tf-ivory-faint, rgba(233, 221, 198, 0.55));
+}
+
+.tf-latest-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tf-gold-bright, #cdab6e);
+}

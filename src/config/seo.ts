@@ -67,7 +67,7 @@ export const ROUTE_SEO: Record<string, PageSEOConfig> = {
     ogImage: "/image/og/series.jpg",
     title: "Things I Shouldn't Say — An Original Series by DashaDay",
     description:
-      "A dark academia mystery set at Alderwick University, England, 1890s. Watch the original cinematic series Things I Shouldn't Say by DashaDay — new episodes every Thursday.",
+      "A dark academia mystery set at Alderwick University, England, 1890s. Watch the original cinematic series Things I Shouldn't Say by DashaDay — new parts every week, Monday and Thursday.",
     path: "/things-i-shouldnt-say",
   },
   "/things-i-shouldnt-say/discover-your-society": {

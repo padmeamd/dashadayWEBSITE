@@ -1447,7 +1447,10 @@
 @media (max-width: 1023px) {
   .dd-stage {
     grid-template-columns: 26% 48% 26%;
-    width: min(23rem, 94vw);
+    /* По колонке, а не по окну. 94vw — это 367px на 390px экране, шире
+       доступных 350px, и сцена растягивала колонку: весь левый столбец
+       съезжал вправо и справа оставалось 3px поля вместо 20. */
+    width: min(23rem, 100%);
     /* Ниже прежнего: портрет занимал почти весь экран, и кнопки
        уезжали за сгиб. */
     aspect-ratio: 1 / 0.72;
@@ -1976,3 +1979,136 @@
   line-height: 1.55;
   color: rgba(242, 233, 220, 0.45);
 }
+
+/* ── Герой: что вышло, и куда нажать ────────────────────────────────────
+   Пришедший из Instagram должен за один экран прочесть, что именно вышло,
+   и нажать одну кнопку. Поэтому название части — отдельной строкой над
+   кнопкой, а не внутри её подписи. */
+
+.dd-hero-now {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  line-height: 1.3;
+  color: #f4e8d2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 1024px) {
+  .dd-hero-now { justify-content: flex-start; }
+}
+
+.dd-hero-now-badge {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid rgba(217, 189, 132, 0.5);
+  border-radius: 2px;
+  background: rgba(87, 33, 45, 0.45);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e9cf93;
+  white-space: nowrap;
+}
+
+/* Кнопки героя: на телефоне во всю ширину и в столбик, с переносом
+   подписи — «Become a member — $8/month» длиннее, чем .dd-btn рассчитана
+   держать в одну строку. */
+.dd-hero-actions .dd-btn {
+  white-space: normal;
+  padding-inline: 1.1rem;
+}
+
+@media (min-width: 640px) {
+  .dd-hero-actions .dd-btn { width: auto; }
+}
+
+.dd-hero-secondary { margin-top: 0.1rem; }
+
+.dd-hero-rhythm {
+  max-width: 30rem;
+  margin-top: 0.75rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(217, 189, 132, 0.86);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Дверь для тех, кто пришёл учиться: тише двух главных, но на виду. */
+.dd-hero-creators {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 1.25rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(217, 189, 132, 0.34);
+  border-radius: 2px;
+  background: rgba(20, 15, 36, 0.4);
+  text-align: left;
+}
+
+.dd-hero-creators .dd-hero-guide-title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  border-bottom: 1px solid rgba(217, 189, 132, 0.4);
+  align-self: flex-start;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.dd-hero-creators .dd-hero-guide-title:hover,
+.dd-hero-creators .dd-hero-guide-title:focus-visible {
+  color: #f4e8d2;
+  border-color: #d9bd84;
+}
+
+.dd-hero-creators-note {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(242, 233, 220, 0.6);
+}
+
+/* Ритм выхода в секции «где смотреть» на главной. */
+.dd-watch-rhythm {
+  margin-top: 0.7rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(217, 189, 132, 0.88);
+}
+
+/* ── Соцсети под музыкой ─────────────────────────────────────────────────
+   Иконка плюс хэндл: у неё и у сериала разные инстаграмы, и по одному
+   значку их не различить. Плитки переносятся, а не сжимаются. */
+.dd-social:hover,
+.dd-social:focus-visible { border-color: rgba(217, 189, 132, 0.5); }
+
+.dd-social {
+  /* Ширину задаёт подпись, а не сетка: в плитке фиксированной ширины
+     «@heydashaday» ломался на «@HEYDASHA / DAY». */
+  min-width: 4.4rem;
+}
+
+.dd-social-handle {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.56rem;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(242, 233, 220, 0.6);
+}
+
+/* ── Якоря не уезжают под шапку ──────────────────────────────────────────
+   Шапка закреплена сверху (на телефоне это 73px). Без этого отступа
+   переход по «Course» или «Where to watch» ставил заголовок секции ровно
+   под неё, и человек попадал на середину первого абзаца. */
+section[id] { scroll-margin-top: 5.5rem; }

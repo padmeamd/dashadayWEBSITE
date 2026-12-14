@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
 import {
+  COURSE,
   MEMBERSHIP,
+  RELEASE_RHYTHM,
   SERIES_LINKS,
   SERIES_ROUTE,
   getLatestPublicRelease,
@@ -211,52 +213,62 @@ const HomeHero = () => {
               A dark academia mystery at Alderwick University.
             </motion.p>
 
-            {/* Отсюда — на саму страницу сериала: кнопка выше ведёт
-                прямо к эпизоду, а узнать о сериале можно здесь. */}
-            <motion.p {...rise(0.3)}>
-              <Link to={SERIES_ROUTE} className="dd-hero-learn">
-                Learn more about the series →
-              </Link>
-            </motion.p>
             </div>
 
-            <div className="order-4 lg:contents">
+            {/* order-3: на телефоне кнопка «смотреть» стоит перед сценой, а
+                не под ней. Сцена высокая, и под ней кнопку приходилось
+                искать прокруткой — первое, зачем сюда приходят, не должно
+                быть ниже картинки. */}
+            <div className="order-3 lg:contents">
+            {/* Что именно вышло — названием, а не «новым эпизодом»:
+                пришедшему из Instagram это и нужно прочесть. */}
+            {latest && (
+              <motion.p {...rise(0.3)} className="dd-hero-now">
+                <span className="dd-hero-now-badge">Out now</span>
+                {latest.title}
+              </motion.p>
+            )}
+
             <motion.div
               {...rise(0.32)}
-              className="mt-5 flex flex-col items-center gap-2.5 sm:flex-row sm:gap-3 sm:justify-center lg:justify-start"
+              className="dd-hero-actions mt-4 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:justify-center lg:justify-start"
             >
-              {latest?.watchHref ? (
-                <a
-                  href={latest.watchHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dd-btn dd-btn--gold"
-                >
-                  Watch the latest episode
-                </a>
-              ) : (
-                <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
-                  Watch the latest episode
-                </Link>
-              )}
+              {/* Ведёт на страницу сериала, а не на канал: там и последняя
+                  часть, и расписание, и то, где смотреть остальное. */}
+              <Link to={SERIES_ROUTE} className="dd-btn dd-btn--gold">
+                Watch the latest part
+              </Link>
               <a
                 href={SERIES_LINKS.membership}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="dd-btn"
               >
-                Become a member
+                Become a member — {MEMBERSHIP.price}/month
               </a>
             </motion.div>
 
-            {/* Коротко о трёх дверях — чтобы не искать, где смотреть. */}
-            <motion.p {...rise(0.35)} className="dd-hero-where">
-              Watch the first two episodes on YouTube, continue on Telegram, or
-              unlock early access for just {MEMBERSHIP.price}{" "}
-              {MEMBERSHIP.priceInterval}.
+            <motion.p {...rise(0.34)} className="dd-hero-secondary">
+              <Link to={SERIES_ROUTE} className="dd-hero-learn">
+                Explore the series →
+              </Link>
             </motion.p>
 
-            <motion.p {...rise(0.36)}>
+            {/* Ритм выхода — одной строкой, из тех же данных, что и на
+                странице сериала. */}
+            <motion.p {...rise(0.35)} className="dd-hero-rhythm">
+              {RELEASE_RHYTHM.heading}:{" "}
+              {RELEASE_RHYTHM.parts.map((p) => `${p.part} on ${p.day}`).join(", ")}.
+            </motion.p>
+
+            {/* Коротко о трёх дверях — чтобы не искать, где смотреть. */}
+            <motion.p {...rise(0.36)} className="dd-hero-where">
+              The first two episodes are free on YouTube, everything released
+              since is on Telegram, and members see each new part first for{" "}
+              {MEMBERSHIP.price} {MEMBERSHIP.priceInterval}.
+            </motion.p>
+
+            <motion.p {...rise(0.37)}>
               <a
                 href="#where-to-watch"
                 onClick={toSection("#where-to-watch")}
@@ -265,21 +277,22 @@ const HomeHero = () => {
                 Where to watch ↓
               </a>
             </motion.p>
+            </div>
 
-            {/* Третий товар — тише двух главных, но на виду. */}
-            <motion.a
-              {...rise(0.38)}
-              href={SERIES_LINKS.guide}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="dd-hero-guide"
-            >
+            <div className="order-5 lg:contents">
+            {/* Курс и гайд — отдельная дверь для тех, кто пришёл учиться. */}
+            <motion.div {...rise(0.38)} className="dd-hero-creators">
               <span className="dd-hero-guide-eyebrow">For creators</span>
-              <span className="dd-hero-guide-title">AI Filmmaking Guide →</span>
-            </motion.a>
+              <a href="#ai-course" onClick={toSection("#ai-course")} className="dd-hero-guide-title">
+                Explore the AI course and guide →
+              </a>
+              <span className="dd-hero-creators-note">
+                {COURSE.title} · AI Filmmaking Guide
+              </span>
+            </motion.div>
             {/* На узком экране у портрета остаются двое; остальные
                 двери — рядом под кнопками, чтобы ни одна не пропала. */}
-            <div className="dd-props-row order-5">
+            <div className="dd-props-row">
               {PROPS.filter((p) => !["quiz", "series"].includes(p.id)).map((p) =>
                 p.kind === "section" ? (
                   <a key={p.id} href={p.to} onClick={toSection(p.to)} aria-label={p.label}>
@@ -302,7 +315,7 @@ const HomeHero = () => {
             initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: reduced ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="dd-stage order-2"
+            className="dd-stage order-4"
           >
             {/* Три полосы: слева предметы, посередине только она,
                 справа предметы. Середина ничем не занята, поэтому
