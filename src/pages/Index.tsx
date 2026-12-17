@@ -9,8 +9,6 @@ import GuideSection from "@/components/GuideSection";
 import CourseSection from "@/components/CourseSection";
 import HeroRoomIndex from "@/components/HeroRoomIndex";
 import NewSingleSection from "@/components/NewSingleSection";
-import NewEpisodePopup from "@/components/series/NewEpisodePopup";
-import MobileWelcome from "@/components/MobileWelcome";
 import SeriesStructuredData from "@/components/series/SeriesStructuredData";
 import AboutStrip from "@/components/AboutStrip";
 import FeaturedVideoSection from "@/components/FeaturedVideoSection";
@@ -48,9 +46,10 @@ const Index = () => {
   return (
     <main className="bg-night min-h-screen overflow-x-hidden">
       <SeriesStructuredData />
-      {/* Phones get the doors first; everything below is the same for everyone. */}
-      <MobileWelcome />
-      <NewEpisodePopup />
+      {/* Ни приветственного экрана, ни окна о новом эпизоде: на телефоне
+          они перехватывали первое касание. Всё, что они говорили, теперь
+          стоит прямо в герое — название вышедшей части и кнопка под ним.
+          Сами компоненты лежат на месте, если понадобятся снова. */}
       <FilmGrain />
       <LightLeaksOverlay />
       {/* Who she is ───────────────────────────────────────────────── */}
