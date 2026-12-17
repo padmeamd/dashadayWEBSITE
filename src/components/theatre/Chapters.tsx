@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Lock } from "lucide-react";
 
 import { STAGE } from "@/data/theatre";
-import { EPISODES, SERIES_LINKS } from "@/data/series";
+import { EPISODES, LATEST_PART, SERIES_LINKS } from "@/data/series";
 
 /**
  * SCENE FOUR — the chapters.
@@ -94,9 +94,19 @@ const Chapters = () => {
                     Chapter {episode.number}
                   </p>
 
-                  <h3 className="tf-display mt-3 text-[1.5rem] leading-tight">
-                    {episode.title ?? `Chapter ${episode.number}`}
-                  </h3>
+                  {/* У глав без названия заголовок повторял надстрочник
+                      слово в слово: «Chapter 06» и под ним снова
+                      «Chapter 06». Идущая глава называет вышедшую часть,
+                      остальные молчат. */}
+                  {(episode.title ??
+                    (episode.number === LATEST_PART.episodeNumber
+                      ? `${LATEST_PART.part} — ${LATEST_PART.partTitle}`
+                      : null)) && (
+                    <h3 className="tf-display mt-3 text-[1.5rem] leading-tight">
+                      {episode.title ??
+                        `${LATEST_PART.part} — ${LATEST_PART.partTitle}`}
+                    </h3>
+                  )}
 
                   <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className={`tf-access tf-access--${episode.status}`}>
@@ -105,7 +115,10 @@ const Chapters = () => {
                              действительно лежит, а не наугад. */
                           /youtube/i.test(episode.statusLabel ?? "")
                           ? "Free on YouTube"
-                          : "Watch on Telegram"
+                          : /* «Watch on Telegram» дублировало ссылку внизу
+                               карточки слово в слово; метка должна называть
+                               доступ, а не действие. */
+                            "Free on Telegram"
                         : episode.status === "early-access"
                           ? (<><Lock className="tf-access-lock" strokeWidth={1.7} aria-hidden /> Members only</>)
                           : "Coming soon"}

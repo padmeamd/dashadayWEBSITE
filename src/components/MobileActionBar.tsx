@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-import { SERIES_LINKS, SERIES_ROUTE } from "@/data/series";
+import { LATEST_PART, SERIES_LINKS, SERIES_ROUTE } from "@/data/series";
 
 /**
  * Две кнопки, которые всегда под большим пальцем.
@@ -28,9 +28,24 @@ const MobileActionBar = () => {
 
   return (
     <div className={`dd-bar ${shown ? "dd-bar--in" : ""}`} aria-hidden={!shown}>
-      <Link to={SERIES_ROUTE} className="dd-bar-btn" tabIndex={shown ? 0 : -1}>
-        Watch series
-      </Link>
+      {/* На самой странице сериала «Watch series» вела на страницу, где
+          человек уже стоит. Там кнопка ведёт туда, где лежит вышедшая
+          часть, и называет площадку. */}
+      {pathname === SERIES_ROUTE ? (
+        <a
+          href={LATEST_PART.watchHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="dd-bar-btn"
+          tabIndex={shown ? 0 : -1}
+        >
+          {LATEST_PART.watchLabel}
+        </a>
+      ) : (
+        <Link to={SERIES_ROUTE} className="dd-bar-btn" tabIndex={shown ? 0 : -1}>
+          Watch series
+        </Link>
+      )}
       <a
         href={SERIES_LINKS.membership}
         target="_blank"

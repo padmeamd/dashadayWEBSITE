@@ -1096,6 +1096,14 @@
   .dd-bar { display: none; }
 }
 
+/* Полоса закреплена снизу и ничем не оплачена: последняя ссылка страницы
+   («Back to DashaDay» на странице сериала) лежала ровно под ней. Пока
+   полоса существует — а это всё, что уже 768px, — страница заканчивается
+   на её высоту раньше. */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(3.95rem + env(safe-area-inset-bottom, 0px)); }
+}
+
 .dd-bar-btn {
   display: inline-flex;
   flex: 1;
