@@ -13,6 +13,9 @@ type SiteHeaderProps = {
 function useNavActions() {
   const location = useLocation();
   const isHome = location.pathname === "/";
+  /* Где человек сейчас. Нужно, чтобы пункт меню мог сказать это вслух —
+     и глазу, и экранному диктору. */
+  const here = location.pathname;
 
   const goToSection = useCallback(
     (hash: string) => {
@@ -25,18 +28,20 @@ function useNavActions() {
     [isHome]
   );
 
-  return { isHome, goToSection };
+  return { isHome, here, goToSection };
 }
 
 function MobileNavMenu({
   open,
   onClose,
   linkClass,
+  here,
   goToSection,
 }: {
   open: boolean;
   onClose: () => void;
   linkClass: string;
+  here: string;
   goToSection: (hash: string) => void;
 }) {
   useEffect(() => {
@@ -119,11 +124,24 @@ function MobileNavMenu({
                       {item.label}
                     </button>
                   ) : item.type === "external" ? (
-                    <a href={item.href} className={itemClass} onClick={onClose}>
+                    <a
+                      href={item.href}
+                      {...(item.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className={itemClass}
+                      onClick={onClose}
+                    >
                       {item.label}
                     </a>
                   ) : (
-                    <Link to={item.href} className={itemClass} onClick={onClose}>
+                    <Link
+                      to={item.href}
+                      className={itemClass}
+                      aria-current={here === item.href ? "page" : undefined}
+                      data-current={here === item.href ? "" : undefined}
+                      onClick={onClose}
+                    >
                       {item.label}
                     </Link>
                   )}
@@ -171,7 +189,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
       document.removeEventListener("mousedown", onDown);
     };
   }, [moreOpen]);
-  const { goToSection } = useNavActions();
+  const { here, goToSection } = useNavActions();
   const { scrollY } = useScroll();
   const tint = useTransform(scrollY, [0, 220], [0, 1]);
   const isCinematic = variant === "cinematic";
@@ -241,11 +259,24 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
                   {item.label}
                 </button>
               ) : item.type === "external" ? (
-                <a key={item.label} href={item.href} className="dd-nav-item">
+                <a
+                  key={item.label}
+                  href={item.href}
+                  {...(item.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="dd-nav-item"
+                >
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.label} to={item.href} className="dd-nav-item">
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className="dd-nav-item"
+                  aria-current={here === item.href ? "page" : undefined}
+                  data-current={here === item.href ? "" : undefined}
+                >
                   {item.label}
                 </Link>
               )
@@ -305,7 +336,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
           {/* Главное коммерческое действие стоит снаружи и на телефоне
               тоже: прятать его в гамбургер — значит прятать выручку. */}
           <a
-            href={SERIES_LINKS.membership}
+            href={SERIES_LINKS.membershipJoin}
             target="_blank"
             rel="noopener noreferrer"
             className="dd-member-btn"
@@ -334,7 +365,7 @@ export function SiteHeader({ variant = "page" }: SiteHeaderProps) {
         </motion.div>
       </motion.header>
 
-      <MobileNavMenu open={menuOpen} onClose={closeMenu} linkClass={linkClass} goToSection={goToSection} />
+      <MobileNavMenu open={menuOpen} onClose={closeMenu} linkClass={linkClass} here={here} goToSection={goToSection} />
     </>
   );
 }

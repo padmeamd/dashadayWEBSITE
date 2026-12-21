@@ -243,7 +243,7 @@ const MobileWelcome = () => {
       label: "Support the project",
       hint: "Keep the series being made",
       art: "/image/series/alderwick-encounter.jpg",
-      href: SERIES_LINKS.membership,
+      href: SERIES_LINKS.membershipJoin,
       external: true,
     },
     {
@@ -326,7 +326,7 @@ const MobileWelcome = () => {
       key: "member",
       label: "Become a member",
       hint: "See every chapter before anyone else",
-      href: SERIES_LINKS.membership,
+      href: SERIES_LINKS.membershipJoin,
     },
     {
       key: "page",

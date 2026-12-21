@@ -1,0 +1,429 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   THE UNIVERSE — the diorama hero and the Explore section.
+
+   Kept in its own file and imported after Tailwind, because these rules
+   must win over utilities. Everything here is scoped under .dd-u / .dd-ux,
+   so nothing leaks into the rest of the site.
+
+   The palette is taken from the artwork itself rather than invented
+   alongside it.
+   ───────────────────────────────────────────────────────────────────── */
+
+:root {
+  --u-espresso: #160d0b;
+  --u-charcoal: #171412;
+  --u-wine: #420d19;
+  --u-burgundy: #681c2b;
+  --u-brass: #c6a16a;
+  --u-ivory: #f3e6cf;
+  --u-teal: #103a3b;
+}
+
+/* ── The stage ─────────────────────────────────────────────────────────
+   The artwork sets the height; the hotspots are children of the same box,
+   so percentages refer to the picture and not to the window. */
+
+.dd-u {
+  position: relative;
+  background: var(--u-espresso);
+}
+
+.dd-u-stage {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  line-height: 0; /* убирает щель под картинкой */
+}
+
+/* Сцена целиком должна помещаться под шапкой: иначе две нижние плашки —
+   мастерская и фонтан — оказываются за сгибом, и половина дверей теряется
+   для того, кто не догадался прокрутить.
+
+   Пропорции задаёт aspect-ratio, а потолок по высоте — max-height. Когда
+   окно ниже, чем 16:9 при его ширине, браузер сам сужает сцену, и
+   картинка вместе с хотспотами уменьшается как одно целое: проценты
+   считаются от этого же блока, поэтому плашка не может сползти со
+   своего здания. */
+@media (min-width: 1024px) {
+  .dd-u-stage {
+    aspect-ratio: 1672 / 941;
+    max-height: calc(100svh - var(--dd-header-h, 85px));
+    width: auto;
+    max-width: 100%;
+  }
+  .dd-u-art { height: 100%; width: 100%; object-fit: contain; }
+}
+
+.dd-u-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dd-u-doors,
+.dd-u-markers {
+  position: absolute;
+  inset: 0;
+}
+
+/* Плашки — только там, где их можно прочесть.
+
+   Гравировка на плашке перестаёт читаться примерно ниже 240px ширины, а
+   при 23% сцены это значит, что сцена должна быть шире 1040px. На 768px
+   плашка выходила 180px — медная табличка превращалась в пятно. Поэтому
+   граница проходит по 1024px, а не по телефонной 768: планшет получает
+   диски и крупный список, как и телефон. */
+.dd-u-markers { display: none; }
+
+@media (max-width: 1023px) {
+  .dd-u-doors { display: none; }
+  .dd-u-markers { display: block; }
+}
+
+/* ── A door ────────────────────────────────────────────────────────────
+   The link covers nothing on its own: its two children are placed
+   absolutely over the building and over the plaque. */
+
+.dd-u-door {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none; /* кликабельны только дети */
+}
+
+.dd-u-door > * { pointer-events: auto; }
+
+/* Здание: тёплый свет, который зажигается при наведении. */
+.dd-u-glow {
+  position: absolute;
+  border-radius: 6px;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(198, 161, 106, 0.3) 0%,
+    rgba(198, 161, 106, 0.13) 45%,
+    transparent 72%
+  );
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Плашка: висит в мире, не парит над ним. */
+.dd-u-plaque {
+  position: absolute;
+  display: block;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 320ms ease;
+  filter: brightness(0.94) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  transform-origin: 50% 100%;
+}
+
+.dd-u-plaque img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dd-u-door:hover .dd-u-glow,
+.dd-u-door:focus-visible .dd-u-glow { opacity: 1; }
+
+.dd-u-door:hover .dd-u-plaque,
+.dd-u-door:focus-visible .dd-u-plaque {
+  transform: translateY(-2px) scale(1.025);
+  filter: brightness(1.1) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 16px rgba(198, 161, 106, 0.34));
+}
+
+.dd-u-door:focus-visible .dd-u-plaque {
+  outline: 2px solid var(--u-brass);
+  outline-offset: 6px;
+}
+
+/* ── A marker ──────────────────────────────────────────────────────────
+   Small on the picture, 44px to the finger: the disc is drawn at 26px and
+   the tap area is grown around it with padding. */
+
+.dd-u-marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px; /* центр метки — в заданной точке */
+  border-radius: 50%;
+}
+
+.dd-u-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 230, 207, 0.72);
+  background: radial-gradient(circle at 36% 32%, #e8cd96 0%, #b4823c 58%, #7d5423 100%);
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.6),
+    0 0 0 4px rgba(22, 13, 11, 0.38);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: #2a1608;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dd-u-marker:active .dd-u-dot { transform: scale(1.14); }
+
+.dd-u-marker:focus-visible {
+  outline: 2px solid var(--u-brass);
+  outline-offset: 2px;
+}
+
+/* ── The written index ─────────────────────────────────────────────────
+   Phones get the plaques at full width, where the engraving is actually
+   legible. Wide screens already have them on the artwork. */
+
+.dd-u-index {
+  display: none;
+  padding: 1.1rem 1rem 1.6rem;
+  background: linear-gradient(var(--u-espresso), var(--u-charcoal));
+}
+
+@media (max-width: 1023px) {
+  .dd-u-index {
+    display: grid;
+    gap: 0.62rem;
+    max-width: 34rem;      /* на планшете список не должен растягиваться */
+    margin-inline: auto;
+  }
+}
+
+.dd-u-index-item {
+  display: block;
+  min-height: 44px;
+  border-radius: 3px;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms ease;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.dd-u-index-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dd-u-index-item:active { transform: scale(0.985); }
+
+.dd-u-index-item:focus-visible {
+  outline: 2px solid var(--u-brass);
+  outline-offset: 4px;
+}
+
+/* ── Explore the Universe ──────────────────────────────────────────────
+   The isolated models, presented as objects on a dark table rather than
+   parked in rectangular cards. */
+
+.dd-ux {
+  background: var(--u-charcoal);
+  padding: clamp(3rem, 8vw, 6rem) 1.25rem clamp(3.5rem, 9vw, 7rem);
+}
+
+.dd-ux-inner {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.dd-ux-eyebrow {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--u-brass);
+  text-align: center;
+}
+
+.dd-ux-title {
+  margin-top: 0.7rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.08;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--u-ivory);
+}
+
+.dd-ux-rule {
+  width: 3.5rem;
+  height: 1px;
+  margin: 1.4rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--u-brass), transparent);
+}
+
+.dd-ux-list {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  gap: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+/* ── One room ──────────────────────────────────────────────────────────
+   Editorial asymmetry on a wide screen: the model on one side, the words
+   on the other, sides alternating down the page. On a phone it stacks. */
+
+.dd-ux-room {
+  display: grid;
+  gap: 1.3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .dd-ux-room {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .dd-ux-room:nth-child(even) .dd-ux-model { order: 2; }
+}
+
+.dd-ux-model {
+  position: relative;
+  display: block;
+}
+
+/* Тёплый свет под моделью — она стоит на столе, а не висит в пустоте. */
+.dd-ux-model::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: 72%;
+  height: 16%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(198, 161, 106, 0.22) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.dd-ux-model img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms ease;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.62));
+}
+
+.dd-ux-room:hover .dd-ux-model img {
+  transform: translateY(-5px);
+  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.68))
+    drop-shadow(0 0 26px rgba(198, 161, 106, 0.2));
+}
+
+.dd-ux-words { max-width: 34rem; }
+
+.dd-ux-plaque {
+  display: block;
+  width: min(21rem, 86%);
+  height: auto;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.52));
+}
+
+.dd-ux-blurb {
+  margin-top: 1.1rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(243, 230, 207, 0.74);
+}
+
+.dd-ux-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  margin-top: 1.1rem;
+  padding: 0 0.1rem;
+  border-bottom: 1px solid rgba(198, 161, 106, 0.42);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--u-brass);
+  transition: color 300ms ease, border-color 300ms ease;
+}
+
+.dd-ux-cta:hover,
+.dd-ux-cta:focus-visible {
+  color: var(--u-ivory);
+  border-color: var(--u-ivory);
+}
+
+.dd-ux-cta:focus-visible {
+  outline: 2px solid var(--u-brass);
+  outline-offset: 4px;
+}
+
+/* Комната без собственной модели — у фонтана её не прислали. Плашка
+   становится главной, и строка живёт по центру, а не в пустой колонке. */
+.dd-ux-room--plain {
+  justify-items: center;
+  text-align: center;
+  padding-top: clamp(1rem, 3vw, 2rem);
+  border-top: 1px solid rgba(198, 161, 106, 0.16);
+}
+
+@media (min-width: 860px) {
+  .dd-ux-room--plain { grid-template-columns: 1fr; }
+  .dd-ux-room--plain .dd-ux-words { text-align: center; }
+  .dd-ux-room--plain .dd-ux-plaque { margin: 0 auto; }
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────
+   The glow still tells you what is interactive; only movement stops. */
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-u-plaque,
+  .dd-u-glow,
+  .dd-u-dot,
+  .dd-u-index-item,
+  .dd-ux-model img {
+    transition-duration: 1ms;
+  }
+  .dd-u-door:hover .dd-u-plaque,
+  .dd-u-door:focus-visible .dd-u-plaque,
+  .dd-ux-room:hover .dd-ux-model img {
+    transform: none;
+  }
+}
+
+/* ── Текущая страница в шапке ──────────────────────────────────────────
+   Латунная черта под активным пунктом: aria-current говорит диктору,
+   черта — глазу. */
+.dd-nav-item[data-current] {
+  /* Черта позиционируется абсолютно, значит пункту нужна своя система
+     координат — без этого она уедет к ближайшему позиционированному
+     предку, то есть к шапке. */
+  position: relative;
+  color: var(--u-ivory);
+}
+
+.dd-nav-item[data-current]::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  bottom: 0.25rem;
+  height: 1px;
+  background: var(--u-brass);
+}
+
+/* ── Шапка на планшете ─────────────────────────────────────────────────
+   Пять пунктов, «More» и кнопка в одну строку на 768px не помещаются:
+   кнопка уезжала за правый край. Ниже 1024px она уходит — членство
+   остаётся пунктом меню, и ничего не теряется. */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .dd-member-btn { display: none; }
+}

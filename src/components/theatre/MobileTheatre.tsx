@@ -85,7 +85,7 @@ const MobileTheatre = () => {
 
   const doors = [
     { label: "Watch the chapters", href: "#chapters", external: false },
-    { label: "Become a member", href: SERIES_LINKS.membership, external: true },
+    { label: "Become a member", href: SERIES_LINKS.membershipJoin, external: true },
     { label: "Discover Alderwick", href: "#alderwick", external: false },
   ];
 

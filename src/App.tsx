@@ -8,6 +8,7 @@ import MobileActionBar from "@/components/MobileActionBar";
 import Seo from "@/components/Seo";
 import Index from "./pages/Index";
 import Listen from "./pages/Listen";
+import AiFilmmaking from "./pages/AiFilmmaking";
 import AlbumDetail from "./pages/AlbumDetail";
 import DAYDMedia from "./pages/DAYDMedia";
 import Videos from "./pages/Videos";
@@ -57,6 +58,7 @@ function AppRoutes() {
             element={<SimpleCinematicPage title="Merch" subtitle="Wear the velvet night—coming soon." />}
           />
           {/* Public-facing series URL — lands on the homepage section. */}
+          <Route path="/ai-filmmaking" element={<AiFilmmaking />} />
           <Route path="/things-i-shouldnt-say" element={<SeriesPage />} />
           <Route path="/things-i-shouldnt-say/societies/:slug" element={<SocietyPage />} />
           <Route path="/things-i-shouldnt-say/discover-your-society" element={<SocietyQuizPage />} />

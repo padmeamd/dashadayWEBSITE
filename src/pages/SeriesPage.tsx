@@ -189,7 +189,7 @@ const SeriesPage = () => (
             переход через него привёл бы на верх главной вместо секции.
             В шапке сайта этот случай решён так же — полной перезагрузкой. */}
         <a
-          href="/#ai-course"
+          href="/ai-filmmaking"
           className="tf-label mt-4 inline-flex items-center gap-2 border-b pb-1 text-[0.72rem]"
           style={{ borderColor: "var(--tf-gold-faint)" }}
         >

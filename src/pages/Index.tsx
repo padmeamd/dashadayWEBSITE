@@ -1,39 +1,38 @@
 import { useEffect } from "react";
+
 import FilmGrain from "@/components/FilmGrain";
-import LightLeaksOverlay from "@/components/LightLeaksOverlay";
-import HomeHero from "@/components/HomeHero";
-import FeaturedSeries from "@/components/FeaturedSeries";
-import WhereToWatchSection from "@/components/WhereToWatchSection";
-import MembershipSection from "@/components/MembershipSection";
-import GuideSection from "@/components/GuideSection";
-import CourseSection from "@/components/CourseSection";
-import HeroRoomIndex from "@/components/HeroRoomIndex";
-import NewSingleSection from "@/components/NewSingleSection";
 import SeriesStructuredData from "@/components/series/SeriesStructuredData";
-import AboutStrip from "@/components/AboutStrip";
-import FeaturedVideoSection from "@/components/FeaturedVideoSection";
-import MusicSection from "@/components/MusicSection";
-import MusicVideosSection from "@/components/MusicVideosSection";
-import VisualsSection from "@/components/VisualsSection";
-import ExploreWorld from "@/components/ExploreWorld";
+import UniverseHero from "@/components/universe/UniverseHero";
+import ExploreUniverse from "@/components/universe/ExploreUniverse";
+import NewSingleSection from "@/components/NewSingleSection";
 import LinksStrip from "@/components/LinksStrip";
-import CollaborateSection from "@/components/CollaborateSection";
 import Footer from "@/components/Footer";
 
-const SectionBlend = ({ from = "night", to = "night" }: { from?: string; to?: string }) => (
-  <div
-    className="h-16 sm:h-24 -mt-8 sm:-mt-12 relative z-[1]"
-    style={{
-      background: `linear-gradient(to bottom, hsl(var(--${from})) 0%, hsl(var(--${to})) 100%)`,
-    }}
-  />
-);
-
+/**
+ * THE WAY IN.
+ *
+ * This page used to carry twenty sections and roughly 2,300 lines of
+ * component between the header and the footer. Six of them sold the same
+ * three things twice over: the series was pitched by FeaturedSeries and
+ * again by WhereToWatch; the course by GuideSection and again by
+ * CourseSection; the music by NewSingleSection and again by MusicSection,
+ * then twice more by two video blocks. Someone arriving from Instagram
+ * scrolled past all of it to find out where to watch.
+ *
+ * It is now a door and a corridor. The artwork is the door — five
+ * buildings, five destinations, no panel laid over her face. Explore the
+ * Universe is the corridor: the same five, named, for anyone who would
+ * rather read than hunt. Then the current record, the socials, the end.
+ *
+ * Nothing was deleted. Every section that left is still a component and
+ * still rendered somewhere it belongs: the course and guide have their own
+ * page, the series page keeps its own world, the discography lives at
+ * /listen. This page stopped repeating them.
+ */
 const Index = () => {
-  /* Переход на /#ai-course с другой страницы — полная загрузка, и браузер
-     пытается прокрутить к якорю раньше, чем React отрисует секцию: она ещё
-     не существует, и человек остаётся наверху. Прокручиваем сами, когда
-     разметка уже на месте. */
+  /* Переход на /#explore с другой страницы — полная загрузка, и браузер
+     ищет якорь раньше, чем React отрисует секцию. Прокручиваем сами,
+     когда разметка уже на месте. */
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash || hash.length < 2) return;
@@ -46,44 +45,18 @@ const Index = () => {
   return (
     <main className="bg-night min-h-screen overflow-x-hidden">
       <SeriesStructuredData />
-      {/* Ни приветственного экрана, ни окна о новом эпизоде: на телефоне
-          они перехватывали первое касание. Всё, что они говорили, теперь
-          стоит прямо в герое — название вышедшей части и кнопка под ним.
-          Сами компоненты лежат на месте, если понадобятся снова. */}
       <FilmGrain />
-      <LightLeaksOverlay />
-      {/* Who she is ───────────────────────────────────────────────── */}
-      <HomeHero />
-      <FeaturedSeries />
-      <WhereToWatchSection />
-      <MembershipSection />
-      <GuideSection />
-      <CourseSection />
-      <HeroRoomIndex />
 
-      {/* What she has made, newest first ───────────────────────────── */}
+      {/* Пять дверей в миниатюрный мир. */}
+      <UniverseHero />
+
+      {/* Те же пять, словами и моделями. */}
+      <ExploreUniverse />
+
+      {/* Что вышло сейчас — единственный «витринный» блок на странице. */}
       <NewSingleSection />
-      <SectionBlend from="night" to="night" />
-      {/* The standalone album block stood here: the same cover and the same
-          spinning-record device as the new single above it, 820px of it, for a
-          record that is no longer the latest release. It now leads the
-          discography below, as a real link. The component is untouched should
-          it be wanted back. */}
-      <MusicSection />
-      <SectionBlend from="night" to="night" />
-      <FeaturedVideoSection />
-      <SectionBlend from="night" to="night-soft" />
-      <MusicVideosSection />
 
-      {/* Who is behind it ──────────────────────────────────────────── */}
-      <SectionBlend from="night-soft" to="night" />
-      <AboutStrip />
-      <VisualsSection />
-
-      {/* Where to go next ──────────────────────────────────────────── */}
-      <ExploreWorld />
       <LinksStrip />
-      <CollaborateSection />
       <Footer />
     </main>
   );

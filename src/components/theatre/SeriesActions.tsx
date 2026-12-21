@@ -39,7 +39,7 @@ const SeriesActions = () => {
       ) : null}
 
       <a
-        href={SERIES_LINKS.membership}
+        href={SERIES_LINKS.membershipJoin}
         target="_blank"
         rel="noopener noreferrer"
         className="tf-action tf-action--gold"

@@ -41,6 +41,12 @@ export const SERIES_LINKS = {
   youtubeEpisodeTwo: "https://youtu.be/gXE93cxrjBE",
   /** Members' community — early access + behind the scenes. */
   membership: "https://buymeacoffee.com/daydmedia",
+  /** The membership tab itself — $8/month, recurring. */
+  membershipJoin: "https://buymeacoffee.com/daydmedia/membership",
+  /** One-off support. A different thing from a subscription: Buy Me a
+      Coffee keeps them on separate tabs, and so do we — nobody who meant
+      to drop a coin should end up signing up for a monthly charge. */
+  supportOnce: "https://buymeacoffee.com/daydmedia",
   /** AI filmmaking guide. */
   guide: "https://buymeacoffee.com/daydmedia/e/583487",
   /** The course, on its own. */
@@ -138,7 +144,7 @@ export const SERIES = {
     "Episodes One and Two are free and in full on YouTube, in English. Three and Four are on Telegram, where members see every chapter first.",
   secondaryCta: {
     label: "Enter the Alderwick Society",
-    href: SERIES_LINKS.membership,
+    href: SERIES_LINKS.membershipJoin,
   } satisfies SeriesCta,
 } as const;
 
@@ -345,7 +351,7 @@ export const EPISODES: Episode[] = [
    *     { date: "2026-11-19", label: "19 November 2026", note: "Members premiere" },
    *     { date: "2026-11-26", label: "26 November 2026", note: "Public premiere", isPublic: true },
    *   ],
-   *   cta: { label: "Watch Early", href: SERIES_LINKS.membership },
+   *   cta: { label: "Watch Early", href: SERIES_LINKS.membershipJoin },
    * },
    *
    * `isPublic` is the one flag that matters: it is what the popup and the
@@ -373,7 +379,7 @@ export const MEMBERSHIP = {
     "Behind-the-scenes updates",
     "Sneak peeks of upcoming chapters",
   ],
-  cta: { label: "Become a Member", href: SERIES_LINKS.membership } satisfies SeriesCta,
+  cta: { label: "Become a Member", href: SERIES_LINKS.membershipJoin } satisfies SeriesCta,
 } as const;
 
 /* ── Где смотреть ─────────────────────────────────────────────────────────
@@ -457,7 +463,7 @@ export const WHERE_TO_WATCH = {
         "Why wait for the next public release? Unlock early access to new " +
         "episodes and experience the story before everyone else.",
       cta: "Become a member",
-      href: SERIES_LINKS.membership,
+      href: SERIES_LINKS.membershipJoin,
       /* Эта дверь — главная: своя подача, цена и ключ. */
       featured: true,
     },

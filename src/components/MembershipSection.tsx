@@ -64,7 +64,7 @@ const MembershipSection = () => {
 
         <motion.div {...appear(0.3)} className="dd-member-actions">
           <a
-            href={SERIES_LINKS.membership}
+            href={SERIES_LINKS.membershipJoin}
             target="_blank"
             rel="noopener noreferrer"
             className="dd-btn dd-btn--gold"

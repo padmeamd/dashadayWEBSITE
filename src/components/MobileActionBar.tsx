@@ -11,7 +11,10 @@ import { LATEST_PART, SERIES_LINKS, SERIES_ROUTE } from "@/data/series";
  * странице оплаты и там, где играет видео, чтобы не перекрывать органы
  * управления.
  */
-const HIDE_ON = ["/contact", "/links"];
+/* Главная сама состоит из пяти дверей — панель поверх них повторяет две
+   из пяти и закрывает пятую. Там, где навигация и есть содержание
+   страницы, липкая панель мешает, а не помогает. */
+const HIDE_ON = ["/", "/contact", "/links"];
 
 const MobileActionBar = () => {
   const [shown, setShown] = useState(false);
@@ -47,7 +50,7 @@ const MobileActionBar = () => {
         </Link>
       )}
       <a
-        href={SERIES_LINKS.membership}
+        href={SERIES_LINKS.membershipJoin}
         target="_blank"
         rel="noopener noreferrer"
         className="dd-bar-btn dd-bar-btn--gold"

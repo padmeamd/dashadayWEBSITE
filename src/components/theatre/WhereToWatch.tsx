@@ -43,7 +43,7 @@ const WAYS = [
     kicker: "Early access",
     body: "Unlock early access to new episodes and watch before the public release.",
     cta: "Get early access",
-    href: SERIES_LINKS.membership,
+    href: SERIES_LINKS.membershipJoin,
     art: STAGE.cardTicket,
     featured: true,
   },

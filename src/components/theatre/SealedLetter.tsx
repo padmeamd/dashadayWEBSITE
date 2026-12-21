@@ -115,7 +115,7 @@ const SealedLetter = () => {
 
                 <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                   <a
-                    href={SERIES_LINKS.membership}
+                    href={SERIES_LINKS.membershipJoin}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="tf-button flex-1"

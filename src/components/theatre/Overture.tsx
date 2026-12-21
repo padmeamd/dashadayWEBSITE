@@ -47,7 +47,7 @@ const DOORS = [
   {
     id: "dasha",
     puppet: PLAYERS[0].puppet,
-    href: SERIES_LINKS.membership,
+    href: SERIES_LINKS.membershipJoin,
     label: "Become a member",
     note: "Support the series",
     external: true,

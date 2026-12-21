@@ -63,6 +63,14 @@ export const ROUTE_SEO: Record<string, PageSEOConfig> = {
     noindex: true,
   },
   // The series' own page, and the archive that hangs beneath it.
+  // Курс и гайд переехали с главной на свою страницу: подробности товара
+  // занимали место, а решение о покупке не ускоряли.
+  "/ai-filmmaking": {
+    title: "AI Filmmaking Course & Guide | DashaDay",
+    description:
+      "Learn the workflow behind Things I Shouldn't Say: coherent characters, locations that hold together and scenes that carry a story — taught by the filmmaker who made the series.",
+    path: "/ai-filmmaking",
+  },
   "/things-i-shouldnt-say": {
     ogImage: "/image/og/series.jpg",
     title: "Things I Shouldn't Say — An Original Series by DashaDay",

@@ -239,7 +239,7 @@ const HomeHero = () => {
                 Watch the latest part
               </Link>
               <a
-                href={SERIES_LINKS.membership}
+                href={SERIES_LINKS.membershipJoin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="dd-btn"

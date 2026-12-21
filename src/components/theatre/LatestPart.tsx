@@ -76,7 +76,7 @@ const LatestPart = () => (
       <p className="tf-latest-members">
         {RELEASE_RHYTHM.membersNote}{" "}
         <a
-          href={SERIES_LINKS.membership}
+          href={SERIES_LINKS.membershipJoin}
           target="_blank"
           rel="noopener noreferrer"
           className="tf-latest-link"

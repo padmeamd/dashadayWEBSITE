@@ -120,7 +120,7 @@ const FeaturedSeries = () => {
               </span>
             </span>
             <a
-              href={SERIES_LINKS.membership}
+              href={SERIES_LINKS.membershipJoin}
               target="_blank"
               rel="noopener noreferrer"
               className="dd-feature-member-cta"

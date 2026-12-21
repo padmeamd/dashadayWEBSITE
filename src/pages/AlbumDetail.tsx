@@ -138,7 +138,7 @@ const AlbumDetail = () => {
           className="mb-8 w-full max-w-2xl self-start sm:mb-10"
         >
           <Link
-            to="/#music"
+            to="/listen"
             className="inline-flex min-h-11 items-center gap-3 text-ivory/50 transition-colors hover:text-ivory group"
           >
             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
