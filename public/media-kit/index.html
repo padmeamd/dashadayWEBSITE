@@ -681,12 +681,12 @@
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(0.75rem, 2.5vw, 1.5rem);
   }
 
   @media (min-width: 52rem) {
-    .work { grid-template-columns: repeat(3, 1fr); }
+    .work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   .work li { display: flex; }
@@ -723,6 +723,7 @@
   }
 
   .work .brand {
+    overflow-wrap: break-word;
     font-family: var(--serif);
     font-size: 1.22rem;
     color: var(--ink);
@@ -1264,6 +1265,86 @@
     <p class="note">Each film written, shot, cut and scored by me. Tap any still to watch it on Instagram.</p>
 
     <div class="band-label">
+      <p class="label">Immersive experiences</p>
+      <span class="when">London &middot; December 2026</span>
+    </div>
+
+    <ul class="work">
+      <li>
+        <a href="https://www.instagram.com/reel/DhSTQWghSkv/">
+          <img class="still" decoding="async" src="/image/media-kit/DhSTQWghSkv.jpg" alt="Still from the Sparkling Christmas Lights Tour film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Sparkling Christmas Lights Tour</span>
+            <span class="figure-line">Open-top bus through the Regent Street lights</span>
+            <span class="meta">Fever &middot; London &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DhQRhzXSGCC/">
+          <img class="still" decoding="async" src="/image/media-kit/DhQRhzXSGCC.jpg" alt="Still from the LUMINISCENCE film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Luminiscence</span>
+            <span class="figure-line">A 360&deg; light show with live music</span>
+            <span class="meta">Westminster Cathedral &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DhDta6Lomgj/">
+          <img class="still" decoding="async" src="/image/media-kit/DhDta6Lomgj.jpg" alt="Still from the Alice: Immersive Wonderland film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Alice: Immersive Wonderland</span>
+            <span class="figure-line">Oversized sets and 360&deg; projection</span>
+            <span class="meta">Dock X, Canada Water &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/Dg-9lAXo8sy/">
+          <img class="still" decoding="async" src="/image/media-kit/Dg-9lAXo8sy.jpg" alt="Still from the Christmas at Kew film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Christmas at Kew</span>
+            <span class="figure-line">Lit tunnels and the Fire Garden</span>
+            <span class="meta">Kew Gardens &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DhBk5FFyfcm/">
+          <img class="still" decoding="async" src="/image/media-kit/DhBk5FFyfcm.jpg" alt="Still from the Avora London film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Avora London</span>
+            <span class="figure-line">Jumpsuits, actors and cocktails</span>
+            <span class="meta">Shoreditch &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DhBtOP2oiw3/">
+          <img class="still" decoding="async" src="/image/media-kit/DhBtOP2oiw3.jpg" alt="Still from the Avora London film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Avora London</span>
+            <span class="figure-line">Second film from the same mission</span>
+            <span class="meta">Shoreditch &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/Dgr30E6ya1K/">
+          <img class="still" decoding="async" src="/image/media-kit/Dgr30E6ya1K.jpg" alt="Still from the Candlelight tribute to Hans Zimmer film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Candlelight: A Tribute to Hans Zimmer</span>
+            <span class="figure-line">Film scores played live by candlelight</span>
+            <span class="meta">Fever &middot; London &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="note">The Fever films &mdash; Sparkling Christmas Lights Tour, LUMINISCENCE, Alice: Immersive Wonderland and Christmas at Kew &mdash; were gifted experiences and ran as ads on Instagram.</p>
+
+    <div class="band-label">
       <p class="label">Covered as press</p>
       <span class="when">Harry Potter Shop, Oxford Street &middot; opening preview, November 2026</span>
     </div>
@@ -1463,7 +1544,39 @@
           </span>
         </a>
       </li>
+      <li>
+        <a href="https://www.instagram.com/reel/Dg_FmMIoy-2/">
+          <img class="still" decoding="async" src="/image/media-kit/Dg_FmMIoy-2.jpg" alt="Still from the Fulham Palace Christmas Fair film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Fulham Palace</span>
+            <span class="figure-line">Christmas Fair at Twilight</span>
+            <span class="meta">London &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DgyK0RoIF6O/">
+          <img class="still" decoding="async" src="/image/media-kit/DgyK0RoIF6O.jpg" alt="Still from the Afrikana Marble Arch film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">Afrikana Marble Arch</span>
+            <span class="figure-line">Live violinist and caricatures over dinner</span>
+            <span class="meta">London &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/reel/DhLXbE1yv2l/">
+          <img class="still" decoding="async" src="/image/media-kit/DhLXbE1yv2l.jpg" alt="Still from the XP Tavern film" loading="lazy" />
+          <span class="plate">
+            <span class="brand">XP Tavern</span>
+            <span class="figure-line">Gaming lounge with food to your station</span>
+            <span class="meta">Aldgate East, London &middot; December 2026</span>
+          </span>
+        </a>
+      </li>
     </ul>
+
+    <p class="note">XP Tavern was a gifted experience.</p>
 
     <div class="band-label">
       <p class="label">Street interviews</p>
