@@ -4,6 +4,7 @@ import FilmGrain from "@/components/FilmGrain";
 import SeriesStructuredData from "@/components/series/SeriesStructuredData";
 import UniverseHero from "@/components/universe/UniverseHero";
 import ExploreUniverse from "@/components/universe/ExploreUniverse";
+import Veilbound from "@/components/universe/Veilbound";
 import NewSingleSection from "@/components/NewSingleSection";
 import LinksStrip from "@/components/LinksStrip";
 import Footer from "@/components/Footer";
@@ -52,6 +53,9 @@ const Index = () => {
 
       {/* Те же пять, словами и моделями. */}
       <ExploreUniverse />
+
+      {/* Второй сериал. Не шестая дверь: дверей на картинке пять. */}
+      <Veilbound />
 
       {/* Что вышло сейчас — единственный «витринный» блок на странице. */}
       <NewSingleSection />

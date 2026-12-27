@@ -424,6 +424,37 @@ export const CHRISTMAS_SPECIAL = {
   cta: { label: "Watch as a Member", href: SERIES_LINKS.membershipJoin },
 } as const;
 
+/**
+ * The second series.
+ *
+ * Her own announcement calls it "a darker, stranger corner of the universe of
+ * Things I Shouldn't Say", and the reel itself sends people to this site to
+ * find out more — so arriving here and finding no mention of it was a gap,
+ * not a choice.
+ *
+ * Episode 1 lives on Instagram and nowhere else. The button says Instagram
+ * for the same reason the Telegram buttons say Telegram: nobody should
+ * discover where a link goes by pressing it.
+ *
+ * Wording is taken from the episode's own caption rather than paraphrased.
+ */
+export const VEILBOUND = {
+  eyebrow: "Also in this universe",
+  title: "Veilbound",
+  tagline: "London, 1890s",
+  description:
+    "Behind the veil of ordinary life, supernatural creatures lurk in the shadows. A whimsical gothic adventure of dark magic, peculiar creatures, dangerous secrets and unexpected alliances.",
+  /** Said in her announcement; left in because it is the reason to care. */
+  connection:
+    "A darker corner of the same universe. If you know Alderwick, you may recognise a few connections.",
+  availability: "Vertical series · Episode 1 out now · on Instagram",
+  date: "2026-12-25",
+  cta: {
+    label: "Watch Episode 1 on Instagram",
+    href: "https://www.instagram.com/reel/DhXwSGUSzWd/",
+  },
+} as const;
+
 export const SCHEDULE = {
   heading: "The Chapters",
   subheading: "New parts every week — Monday and Thursday. Members watch first.",

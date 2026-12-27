@@ -13,6 +13,7 @@ import WhereToWatch from "@/components/theatre/WhereToWatch";
 import AlderwickAct from "@/components/theatre/AlderwickAct";
 import Chapters from "@/components/theatre/Chapters";
 import ChristmasSpecial from "@/components/theatre/ChristmasSpecial";
+import Veilbound from "@/components/universe/Veilbound";
 import Overture19 from "@/components/theatre/Overture19";
 import SealedLetter from "@/components/theatre/SealedLetter";
 
@@ -59,6 +60,7 @@ const SeriesPage = () => (
     <AlderwickAct />
     <Chapters />
     <ChristmasSpecial />
+    <Veilbound />
 
     {/* The societies were already part of this world; they sit between the
         chapters and the music rather than being rebuilt.
