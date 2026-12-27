@@ -98,15 +98,22 @@ const Chapters = () => {
                       слово в слово: «Chapter 06» и под ним снова
                       «Chapter 06». Идущая глава называет вышедшую часть,
                       остальные молчат. */}
-                  {(episode.title ??
-                    (episode.number === LATEST_PART.episodeNumber
-                      ? `${LATEST_PART.part} — ${LATEST_PART.partTitle}`
-                      : null)) && (
-                    <h3 className="tf-display mt-3 text-[1.5rem] leading-tight">
-                      {episode.title ??
-                        `${LATEST_PART.part} — ${LATEST_PART.partTitle}`}
-                    </h3>
-                  )}
+                  {(() => {
+                    /* Название части объявляют не всегда. Без него берём
+                       одну «Part 1», а не «Part 1 — undefined». */
+                    const running =
+                      episode.number === LATEST_PART.episodeNumber
+                        ? LATEST_PART.partTitle
+                          ? `${LATEST_PART.part} — ${LATEST_PART.partTitle}`
+                          : LATEST_PART.part
+                        : null;
+                    const heading = episode.title ?? running;
+                    return heading ? (
+                      <h3 className="tf-display mt-3 text-[1.5rem] leading-tight">
+                        {heading}
+                      </h3>
+                    ) : null;
+                  })()}
 
                   <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className={`tf-access tf-access--${episode.status}`}>

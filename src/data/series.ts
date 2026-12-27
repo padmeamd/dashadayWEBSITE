@@ -326,12 +326,11 @@ export const EPISODES: Episode[] = [
     id: "ep-06",
     number: "06",
     status: "streaming",
-    statusLabel: "Airing Now",
-    // The chapter running at the moment. It arrives in parts rather than all
-    // at once — Part One on a Monday, Part Two on the Thursday — and Part
-    // Three, "The Missing Girl", is the newest piece out. Members are a week
-    // ahead of each part.
-    availability: "Releasing in parts · in English · on Telegram",
+    statusLabel: "Now on Telegram",
+    // Finished. It came out in parts — Part One on a Monday, Part Two on the
+    // Thursday — and closed with Part Three, "The Missing Girl". Episode 07
+    // is the one running now.
+    availability: "Full episode · in English · on Telegram",
     // No frame of its own yet: `preview("06")` would ask for an
     // episode-06.jpg that does not exist and the card would show a broken
     // picture. Until she sends a still, the card borrows an existing frame
@@ -339,6 +338,50 @@ export const EPISODES: Episode[] = [
     still: SERIES_STILLS.encounter,
     schedule: [],
     cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
+  },
+  {
+    id: "ep-07",
+    number: "07",
+    status: "streaming",
+    statusLabel: "Airing Now",
+    // The chapter running now. Part One went out publicly on the channel on
+    // 20 December; the whole twenty-two minutes is behind the membership.
+    // Both facts come from her own announcement, and neither is softened:
+    // someone arriving today can watch Part One without paying anything.
+    description:
+      "Dasha was getting ready for a romantic date with Gregory. But before she could meet him, she was abducted and brought to a mysterious forest, where a secret competition was about to begin.",
+    availability: "Part One public · full 22-minute episode for members · in English · on Telegram",
+    // No frame of its own yet. Borrowing rather than inventing, as with 06.
+    still: SERIES_STILLS.arrival,
+    schedule: [
+      {
+        date: "2026-12-20",
+        label: "20 December 2026",
+        note: "Part One — public on Telegram",
+        isPublic: true,
+        promoLabel: "Part One",
+        watchHref: SERIES_LINKS.telegram,
+      },
+    ],
+    cta: { label: "Watch on Telegram", href: SERIES_LINKS.telegram },
+  },
+  {
+    id: "ep-08",
+    number: "08",
+    status: "early-access",
+    statusLabel: "For Members",
+    // Part One is in the private channel and nowhere else yet, so the row
+    // leads to the membership rather than to Telegram — sending someone to a
+    // channel that cannot show them the thing is worse than saying why.
+    availability: "Part One · members' channel only",
+    schedule: [
+      {
+        date: "2026-12-21",
+        label: "21 December 2026",
+        note: "Part One in the members' channel",
+      },
+    ],
+    cta: { label: "Watch Early", href: SERIES_LINKS.membershipJoin },
   },
   /**
    * Add future chapters here, e.g.:
@@ -358,6 +401,28 @@ export const EPISODES: Episode[] = [
    * structured data read. A members premiere must not carry it.
    */
 ];
+
+/**
+ * The Christmas special.
+ *
+ * Not a numbered chapter, so it stays out of EPISODES: that array feeds the
+ * structured data, where `number` is parsed as an integer and anything else
+ * becomes NaN in the markup search engines read.
+ *
+ * It is members-only, and the card says so before the button rather than
+ * after it. Nothing here promises a public release, because none was
+ * announced.
+ */
+export const CHRISTMAS_SPECIAL = {
+  eyebrow: "Christmas special",
+  title: "A Christmas to Remember",
+  description:
+    "Christmas has arrived at Alderwick, and Gregory has a very special surprise for Dasha. But behind the warmth of the Langford family estate, secrets are waiting to be uncovered.",
+  availability: "Full special · members only · on Telegram",
+  date: "2026-12-24",
+  dateLabel: "24 December 2026",
+  cta: { label: "Watch as a Member", href: SERIES_LINKS.membershipJoin },
+} as const;
 
 export const SCHEDULE = {
   heading: "The Chapters",
@@ -710,17 +775,19 @@ export function ukToday(now = new Date()): string {
  * popup, the homepage panel and the series page all follow.
  */
 export const LATEST_PART = {
-  episodeNumber: "06",
-  /** Как её называют вслух: «Эпизод 6, часть 3 — Пропавшая девушка». */
-  episode: "Episode 6",
-  part: "Part 3",
-  partTitle: "The Missing Girl",
+  episodeNumber: "07",
+  /** Как её называют вслух: «Эпизод 7, часть 1». */
+  episode: "Episode 7",
+  part: "Part 1",
+  /** Her announcement gave this part no title, so the page shows none.
+   *  An invented one would read as canon to anybody arriving cold. */
+  partTitle: undefined as string | undefined,
   /** Ordering/dismissal key only — see above. Not a release date. */
-  date: "2026-12-14",
+  date: "2026-12-20",
   watchHref: SERIES_LINKS.telegram,
   /** Said on every button that leads there, so no one is surprised. */
   watchLabel: "Watch on Telegram",
-  availability: "Part 3 of Episode 6 · in English · on Telegram",
+  availability: "Part 1 of Episode 7 · in English · on Telegram",
 } as const;
 
 export function getLatestPublicRelease(now = new Date()): PublicRelease | null {

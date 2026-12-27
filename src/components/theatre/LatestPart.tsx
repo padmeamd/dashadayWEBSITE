@@ -34,7 +34,11 @@ const LatestPart = () => (
 
       <h2 id="tf-latest-heading" className="tf-display tf-latest-title">
         {LATEST_PART.episode}, {LATEST_PART.part}
-        <span className="tf-latest-name">{LATEST_PART.partTitle}</span>
+        {/* Not every part is announced with a name. An empty span still
+            takes its margin, so the line is left off entirely instead. */}
+        {LATEST_PART.partTitle ? (
+          <span className="tf-latest-name">{LATEST_PART.partTitle}</span>
+        ) : null}
       </h2>
 
       <div className="tf-latest-actions">
