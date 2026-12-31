@@ -1,0 +1,320 @@
+/* ── THE DRAWER ────────────────────────────────────────────────────────
+   Телефонная шторка: ручка, половина экрана, весь экран.
+
+   Живёт только под 1024px. На широком экране всё это и так есть в шапке
+   и на странице, а панель внизу там просто отъедает высоту.
+
+   Высоты заданы через svh, а не vh: в мобильном Safari адресная строка
+   съезжает, vh этого не замечает, и нижний край шторки оказывается под
+   интерфейсом браузера. */
+
+@media (min-width: 1024px) {
+  .dd-sheet,
+  .dd-sheet-veil {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .dd-sheet-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(8, 5, 4, 0.62);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms ease;
+  }
+
+  .dd-sheet-veil--on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .dd-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 71;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(198, 161, 106, 0.42);
+    border-radius: 18px 18px 0 0;
+    background:
+      radial-gradient(
+        120% 80% at 50% 0%,
+        rgba(198, 161, 106, 0.1),
+        transparent 62%
+      ),
+      linear-gradient(var(--u-charcoal), var(--u-espresso));
+    box-shadow: 0 -16px 44px rgba(0, 0, 0, 0.6);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transition: height 380ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 220ms ease;
+    overflow: hidden;
+  }
+
+  .dd-sheet--handle {
+    height: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* На внутренних страницах под ручкой лежат две быстрые кнопки —
+     ровно те, что раньше были в нижней панели. */
+  .dd-sheet--handle:has(.dd-sheet-quick) {
+    height: calc(6.9rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Полэкрана — это пять дверей плюс кнопка «всё остальное». На 52svh
+     пятая дверь уезжала под кнопку; потолок в 30rem не даёт шторке
+     разрастись на крупных телефонах, где 60svh — это уже две трети
+     экрана и картинка за ней теряется. */
+  .dd-sheet--half {
+    height: min(60svh, 30rem);
+  }
+
+  .dd-sheet--full {
+    height: calc(100svh - 2.2rem);
+  }
+
+  /* ── Ручка ─────────────────────────────────────────────────────── */
+  .dd-sheet-grip {
+    position: relative;
+    flex: none;
+    touch-action: none; /* иначе жест уводит страницу, а не шторку */
+  }
+
+  .dd-sheet-pull {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.62rem 3rem 0.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .dd-sheet-bar {
+    display: block;
+    width: 42px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--u-brass);
+    opacity: 0.75;
+  }
+
+  .dd-sheet-pull-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(243, 230, 207, 0.62);
+  }
+
+  .dd-sheet-x {
+    position: absolute;
+    top: 0.42rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(198, 161, 106, 0.4);
+    border-radius: 50%;
+    background: rgba(8, 5, 4, 0.5);
+    color: var(--u-ivory);
+  }
+
+  /* ── Две быстрые кнопки у закрытой шторки ───────────────────────── */
+  .dd-sheet-quick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0 0.75rem 0.7rem;
+  }
+
+  .dd-sheet-quick-btn {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    border: 1px solid rgba(198, 161, 106, 0.38);
+    border-radius: 10px;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--u-ivory);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .dd-sheet-quick-btn--gold {
+    background: rgba(198, 161, 106, 0.15);
+    border-color: var(--u-brass);
+    color: #f6ecd9;
+  }
+
+  /* ── Содержимое ─────────────────────────────────────────────────── */
+  .dd-sheet-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.2rem 0.9rem 0.6rem;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .dd-sheet--half .dd-sheet-body,
+  .dd-sheet--full .dd-sheet-body {
+    opacity: 1;
+  }
+
+  .dd-sheet-eyebrow {
+    margin: 0.9rem 0 0.55rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(198, 161, 106, 0.75);
+  }
+
+  .dd-sheet-doors {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Дверь: латунный номер слева — тот же, что нарисован на картинке
+     героя, чтобы человек узнал метку, по которой уже тыкал. */
+  .dd-sheet-door {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 58px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(198, 161, 106, 0.26);
+    border-radius: 12px;
+    background: linear-gradient(
+      100deg,
+      rgba(198, 161, 106, 0.09),
+      rgba(198, 161, 106, 0.02)
+    );
+    text-decoration: none;
+    transition: border-color 220ms ease, background 220ms ease;
+  }
+
+  .dd-sheet-door:active {
+    border-color: var(--u-brass);
+    background: rgba(198, 161, 106, 0.16);
+  }
+
+  .dd-sheet-num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(198, 161, 106, 0.6);
+    border-radius: 50%;
+    font-size: 0.78rem;
+    color: var(--u-brass);
+  }
+
+  .dd-sheet-door-text {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  .dd-sheet-house {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(243, 230, 207, 0.5);
+  }
+
+  .dd-sheet-action {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.04rem;
+    line-height: 1.2;
+    color: var(--u-ivory);
+  }
+
+  /* Второй ярус раскрывается только во весь рост. */
+  .dd-sheet-more {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 380ms ease, opacity 240ms ease;
+  }
+
+  .dd-sheet--full .dd-sheet-more {
+    max-height: 60svh;
+    opacity: 1;
+  }
+
+  .dd-sheet-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dd-sheet-chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 0.8rem;
+    border: 1px solid rgba(243, 230, 207, 0.18);
+    border-radius: 999px;
+    font-size: 0.76rem;
+    color: rgba(243, 230, 207, 0.82);
+    text-decoration: none;
+  }
+
+  .dd-sheet-chips--social a {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+  }
+
+  .dd-sheet-expand {
+    display: block;
+    flex: none;
+    width: calc(100% - 1.8rem);
+    margin: 0 0.9rem 0.9rem;
+    padding: 0.8rem;
+    border: 1px dashed rgba(198, 161, 106, 0.45);
+    border-radius: 12px;
+    background: none;
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(198, 161, 106, 0.9);
+  }
+
+  .dd-sheet-door:focus-visible,
+  .dd-sheet-pull:focus-visible,
+  .dd-sheet-x:focus-visible,
+  .dd-sheet-chips a:focus-visible,
+  .dd-sheet-expand:focus-visible,
+  .dd-sheet-quick-btn:focus-visible {
+    outline: 2px solid var(--u-brass);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-sheet,
+  .dd-sheet-body,
+  .dd-sheet-more,
+  .dd-sheet-veil {
+    transition: none;
+  }
+}
