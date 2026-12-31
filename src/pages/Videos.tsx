@@ -64,9 +64,18 @@ const Videos = () => {
               onClick={() => setActiveVideoId(video.youtubeId)}
               className="group relative aspect-video overflow-hidden border border-ivory/10 hover:border-gold/30 transition-all duration-500 text-left"
             >
+              {/* Двадцать четыре обложки по 1280×720: без этого телефон
+                  тянул все сразу, включая двадцать две за сгибом. Первые
+                  три грузятся сразу — они и есть то, что видно при
+                  открытии. Размеры проставлены, чтобы сетка не прыгала,
+                  пока картинки подтягиваются. */}
               <img
                 src={video.thumbnail}
                 alt={video.title}
+                width={1280}
+                height={720}
+                loading={index < 3 ? "eager" : "lazy"}
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
 
